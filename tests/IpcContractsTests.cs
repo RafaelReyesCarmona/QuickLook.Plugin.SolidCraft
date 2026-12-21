@@ -78,7 +78,7 @@ namespace QuickLook.Plugin.StepViewer.Tests
         [Fact]
         public void Parse_StartUpdateDownload_ExtractsUrlAndVersion()
         {
-            string json = "{\"type\":\"START_UPDATE_DOWNLOAD\",\"downloadUrl\":\"https://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v1.1.0/package.qlplugin\",\"version\":\"v1.1.0\"}";
+            string json = "{\"type\":\"START_UPDATE_DOWNLOAD\",\"downloadUrl\":\"https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v1.1.0/package.qlplugin\",\"version\":\"v1.1.0\"}";
             var msg = IpcMessageParser.Parse(json) as StartUpdateDownloadMessage;
             Assert.NotNull(msg);
             Assert.Equal("v1.1.0", msg.Version);

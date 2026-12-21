@@ -92,11 +92,11 @@ namespace QuickLook.Plugin.StepViewer.Tests
         }
 
         [Theory]
-        [InlineData("https://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v1.1.0/QuickLook.Plugin.StepViewer.qlplugin", true)]
-        [InlineData("http://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v1.1.0/package.qlplugin", false)] // Insecure HTTP
-        [InlineData("https://attacker.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v1.1.0/package.qlplugin", false)] // Host spoof
+        [InlineData("https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v1.1.0/QuickLook.Plugin.StepViewer.qlplugin", true)]
+        [InlineData("http://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v1.1.0/package.qlplugin", false)] // Insecure HTTP
+        [InlineData("https://attacker.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v1.1.0/package.qlplugin", false)] // Host spoof
         [InlineData("https://github.com/OtherUser/QuickLook.Plugin.StepViewer/releases/download/v1.1.0/package.qlplugin", false)] // Org spoof
-        [InlineData("https://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v1.1.0/package.exe", false)] // Non-qlplugin
+        [InlineData("https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v1.1.0/package.exe", false)] // Non-qlplugin
         [InlineData("", false)]
         [InlineData(null, false)]
         public void IsTrustedGitHubUpdateUrl_EnforcesRepositoryScoping(string url, bool expectedValid)

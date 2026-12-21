@@ -153,15 +153,15 @@ namespace QuickLook.Plugin.StepViewer.Tests
         #region Redirect Host Allowlist & Transport Hardening
 
         [Theory]
-        [InlineData("https://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v4.0.0/QuickLook.Plugin.StepViewer.qlplugin", true)]
-        [InlineData("https://api.github.com/repos/Mostafa214/QuickLook.Plugin.StepViewer/releases/latest", true)]
+        [InlineData("https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v4.0.0/QuickLook.Plugin.StepViewer.qlplugin", true)]
+        [InlineData("https://api.github.com/repos/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/latest", true)]
         [InlineData("https://objects.githubusercontent.com/github-production-release-asset-2e65be/12345", true)]
         [InlineData("https://release-assets.githubusercontent.com/github-production-release-asset/12345", true)]
         [InlineData("https://github-releases.githubusercontent.com/12345/asset", true)]
-        [InlineData("http://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v4.0.0/pkg.qlplugin", false)]
+        [InlineData("http://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v4.0.0/pkg.qlplugin", false)]
         [InlineData("http://objects.githubusercontent.com/asset", false)]
-        [InlineData("https://github.com:8443/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v4.0.0/pkg.qlplugin", false)]
-        [InlineData("https://user:pass@github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v4.0.0/pkg.qlplugin", false)]
+        [InlineData("https://github.com:8443/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v4.0.0/pkg.qlplugin", false)]
+        [InlineData("https://user:pass@github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v4.0.0/pkg.qlplugin", false)]
         [InlineData("https://evil.com/QuickLook.Plugin.StepViewer.qlplugin", false)]
         [InlineData("https://github.com.evil.com/QuickLook.Plugin.StepViewer.qlplugin", false)]
         [InlineData("https://notobjects.githubusercontent.com/asset", false)]
@@ -202,7 +202,7 @@ namespace QuickLook.Plugin.StepViewer.Tests
 
                 bool errorDispatched = false;
                 await service.ExecuteAutoUpdateDownloadAsync(
-                    "https://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v4.0.0/QuickLook.Plugin.StepViewer.qlplugin",
+                    "https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v4.0.0/QuickLook.Plugin.StepViewer.qlplugin",
                     "v4.0.0",
                     () => null,
                     () => false,

@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\QuickLook.Plugin.StepViewer.csproj" />
+    <ProjectReference Include="..\QuickLook.Plugin.SolidCraft.csproj" />
   </ItemGroup>
 
   <ItemGroup>

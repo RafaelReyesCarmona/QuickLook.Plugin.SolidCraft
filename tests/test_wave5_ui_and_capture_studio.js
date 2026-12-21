@@ -648,10 +648,10 @@ async function run() {
 
     // Release WITH html_url but WITHOUT any .qlplugin asset
     const releaseWithoutBinary = {
-      tag_name: 'v3.1.0',
-      html_url: 'https://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/tag/v3.1.0',
+      tag_name: 'v1.0.0',
+      html_url: 'https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/tag/v1.0.0',
       assets: [
-        { name: 'source.zip', browser_download_url: 'https://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v3.1.0/source.zip' }
+        { name: 'source.zip', browser_download_url: 'https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v1.0.0/source.zip' }
       ]
     };
 

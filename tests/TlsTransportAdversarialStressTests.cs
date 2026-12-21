@@ -62,7 +62,7 @@ namespace QuickLook.Plugin.StepViewer.Tests
             {
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.SystemDefault;
 
-                var dummyUri = new Uri("https://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/v9.9.9/package.qlplugin");
+                var dummyUri = new Uri("https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/v9.9.9/package.qlplugin");
                 using (var cts = new CancellationTokenSource())
                 {
                     cts.Cancel();

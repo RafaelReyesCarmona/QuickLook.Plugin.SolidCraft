@@ -8,12 +8,12 @@ $ErrorActionPreference = "Stop"
 $swTotal = [System.Diagnostics.Stopwatch]::StartNew()
 
 Write-Host "======================================================================" -ForegroundColor Cyan
-Write-Host "  QuickLook.Plugin.StepViewer - Build & Packaging Automation" -ForegroundColor Cyan
+Write-Host "  QuickLook.Plugin.SolidCraft - Build & Packaging Automation" -ForegroundColor Cyan
 Write-Host "======================================================================" -ForegroundColor Cyan
 
 $baseDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $binDir = Join-Path $baseDir "bin\Release\net48"
-$packageName = "QuickLook.Plugin.StepViewer.qlplugin"
+$packageName = "QuickLook.Plugin.SolidCraft.qlplugin"
 $outputZip = Join-Path $baseDir $packageName
 $outputSha256 = $outputZip + ".sha256"
 
@@ -21,7 +21,7 @@ $outputSha256 = $outputZip + ".sha256"
 # 0. Version Consistency Check (.csproj, Metadata.config, src\web\core\cadStore.js)
 # ------------------------------------------------------------------------------
 Write-Host "`n[0/5] Verifying version consistency across project files..." -ForegroundColor Yellow
-$csprojPath = Join-Path $baseDir "QuickLook.Plugin.StepViewer.csproj"
+$csprojPath = Join-Path $baseDir "QuickLook.Plugin.SolidCraft.csproj"
 $metadataPath = Join-Path $baseDir "QuickLook.Plugin.Metadata.config"
 $cadStatePath = Join-Path $baseDir "src\web\core\cadStore.js"
 $cadStateLabel = Split-Path -Leaf $cadStatePath
@@ -81,7 +81,7 @@ foreach ($excluded in $excludedBinaries) {
 }
 
 $requiredFiles = @(
-    "QuickLook.Plugin.StepViewer.dll",
+    "QuickLook.Plugin.SolidCraft.dll",
     "Microsoft.Web.WebView2.Core.dll",
     "Microsoft.Web.WebView2.Wpf.dll"
 )
@@ -247,12 +247,12 @@ if ($Install) {
     $installTargets = @()
     if (Test-Path (Split-Path $storePluginBase)) {
         if (-not (Test-Path $storePluginBase)) { New-Item -ItemType Directory -Path $storePluginBase -Force | Out-Null }
-        $installTargets += (Join-Path $storePluginBase "QuickLook.Plugin.StepViewer")
+        $installTargets += (Join-Path $storePluginBase "QuickLook.Plugin.SolidCraft")
         Write-Host "  -> Target detected: Windows Store QuickLook ($storePluginBase)" -ForegroundColor Cyan
     }
     if (Test-Path (Split-Path $roamingPluginBase)) {
         if (-not (Test-Path $roamingPluginBase)) { New-Item -ItemType Directory -Path $roamingPluginBase -Force | Out-Null }
-        $installTargets += (Join-Path $roamingPluginBase "QuickLook.Plugin.StepViewer")
+        $installTargets += (Join-Path $roamingPluginBase "QuickLook.Plugin.SolidCraft")
         Write-Host "  -> Target detected: Roaming QuickLook ($roamingPluginBase)" -ForegroundColor Cyan
     }
 

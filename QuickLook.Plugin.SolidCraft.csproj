@@ -3,14 +3,14 @@
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
     <OutputType>Library</OutputType>
-    <AssemblyName>QuickLook.Plugin.StepViewer</AssemblyName>
-    <RootNamespace>QuickLook.Plugin.StepViewer</RootNamespace>
+    <AssemblyName>QuickLook.Plugin.SolidCraft</AssemblyName>
+    <RootNamespace>QuickLook.Plugin.SolidCraft</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <UseWPF>true</UseWPF>
-    <Version>4.5.1</Version>
-    <AssemblyVersion>4.5.1.0</AssemblyVersion>
-    <FileVersion>4.5.1.0</FileVersion>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -35,7 +35,7 @@
 
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
-      <_Parameter1>QuickLook.Plugin.StepViewer.Tests</_Parameter1>
+      <_Parameter1>QuickLook.Plugin.SolidCraft.Tests</_Parameter1>
     </AssemblyAttribute>
     <!-- Exclude test project files from host plugin project -->
     <Compile Remove="tests\**" />

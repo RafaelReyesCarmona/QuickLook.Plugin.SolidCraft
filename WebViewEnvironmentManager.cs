@@ -33,7 +33,8 @@ namespace QuickLook.Plugin.StepViewer
                 ".png",
                 ".jpg",
                 ".jpeg",
-                ".webp"
+                ".webp",
+                ".sc"
             };
 
         private static readonly object s_envLock = new object();

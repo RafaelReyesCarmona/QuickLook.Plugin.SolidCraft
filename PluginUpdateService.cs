@@ -126,7 +126,7 @@ namespace QuickLook.Plugin.StepViewer
                 Timeout = TimeSpan.FromMinutes(5)
             };
             client.DefaultRequestHeaders.UserAgent.Clear();
-            client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("QuickLook-StepViewer-AutoUpdater", "4.0"));
+            client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("QuickLook-SolidCraft-AutoUpdater", "1.0"));
             return client;
         }
 
@@ -217,7 +217,7 @@ namespace QuickLook.Plugin.StepViewer
             {
                 string tempDir = Path.GetTempPath();
                 string safeVersion = Regex.Replace(version ?? "latest", @"[^\w\.\-]", "_");
-                downloadPath = Path.Combine(tempDir, $"QuickLook_StepViewer_Update_{safeVersion}_{Guid.NewGuid():N}.qlplugin");
+                downloadPath = Path.Combine(tempDir, $"QuickLook_SolidCraft_Update_{safeVersion}_{Guid.NewGuid():N}.qlplugin");
                 string pluginDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
                 string hostExePath = CaptureCurrentHostExecutablePath();
 
@@ -604,7 +604,7 @@ if ($qlProcs.Count -gt 0) {
 }
 
 # 2b. Wait for child msedgewebview2.exe processes that belong to the QuickLook/plugin WebView2 profile
-$profileMarkers = @('WebView2_Profiles', 'QuickLook_StepViewer_WebView2')
+$profileMarkers = @('WebView2_Profiles', 'QuickLook_SolidCraft_WebView2')
 $webViewIds = @(Get-CimInstance -ClassName Win32_Process -Filter ""Name = 'msedgewebview2.exe'"" | Where-Object {
     $cmd = $_.CommandLine
     $cmd -and (@($profileMarkers | Where-Object { $cmd.IndexOf($_, [StringComparison]::OrdinalIgnoreCase) -ge 0 }).Count -gt 0)
@@ -627,13 +627,13 @@ if (Test-Path -LiteralPath (Split-Path -Parent $storePluginBase)) {
     if (-not (Test-Path -LiteralPath $storePluginBase)) {
         New-Item -ItemType Directory -Path $storePluginBase -Force | Out-Null
     }
-    $targets += (Join-Path $storePluginBase 'QuickLook.Plugin.StepViewer')
+    $targets += (Join-Path $storePluginBase 'QuickLook.Plugin.SolidCraft')
 }
 if (Test-Path -LiteralPath (Split-Path -Parent $roamingPluginBase)) {
     if (-not (Test-Path -LiteralPath $roamingPluginBase)) {
         New-Item -ItemType Directory -Path $roamingPluginBase -Force | Out-Null
     }
-    $targets += (Join-Path $roamingPluginBase 'QuickLook.Plugin.StepViewer')
+    $targets += (Join-Path $roamingPluginBase 'QuickLook.Plugin.SolidCraft')
 }
 
 # Include currently executing plugin directory if not already covered
@@ -845,7 +845,7 @@ if ($deployFailed) {
             if (!string.Equals(validatedUri.Host, "github.com", StringComparison.OrdinalIgnoreCase))
                 return false;
 
-            const string requiredPrefix = "/Mostafa214/QuickLook.Plugin.StepViewer/releases/download/";
+            const string requiredPrefix = "/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/download/";
             if (!validatedUri.AbsolutePath.StartsWith(requiredPrefix, StringComparison.OrdinalIgnoreCase))
                 return false;
 
@@ -952,7 +952,7 @@ if ($deployFailed) {
                 string tag = string.IsNullOrWhiteSpace(safeVersion) || safeVersion.Equals("latest", StringComparison.OrdinalIgnoreCase)
                     ? "latest"
                     : $"tags/{safeVersion}";
-                var apiUri = new Uri($"https://api.github.com/repos/Mostafa214/QuickLook.Plugin.StepViewer/releases/{tag}");
+                var apiUri = new Uri($"https://api.github.com/repos/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/{tag}");
 
                 using (var resp = await SendWithValidatedRedirectsAsync(apiUri, "application/vnd.github.v3+json", HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false))
                 {

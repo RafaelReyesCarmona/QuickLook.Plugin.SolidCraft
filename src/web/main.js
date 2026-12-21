@@ -33,7 +33,8 @@ const WORKER_PATHS = Object.freeze({
   solidworks: 'dist/workers/solidworksWorker.js',
   mesh: 'dist/workers/meshWorker.js',
   blueprint: 'dist/workers/blueprintWorker.js',
-  export: 'dist/workers/exportWorker.js'
+  export: 'dist/workers/exportWorker.js',
+  sc: 'dist/workers/scWorker.js'  // ← nuevo
 });
 
 const STEP_WORKER_IDLE_TIMEOUT_MS = 45000;
@@ -137,12 +138,13 @@ function extractStreamTokenId(url) {
 /**
  * Resolve which worker category handles a given CAD format.
  * @param {string} fmt
- * @returns {'stl'|'solidworks'|'mesh'|'step'}
+ * @returns {'stl'|'solidworks'|'mesh'|'sc'|'step'}
  */
 function resolveWorkerKind(fmt) {
   if (fmt === 'STL') return 'stl';
   if (fmt === 'SLDPRT' || fmt === 'SLDASM') return 'solidworks';
   if (fmt === '3MF' || fmt === 'OBJ' || fmt === 'PLY' || fmt === 'GLB' || fmt === 'GLTF') return 'mesh';
+  if (fmt === 'SC') return 'sc';  // ← nuevo
   return 'step';
 }
 
@@ -211,6 +213,10 @@ export function bootstrapCadStudio() {
 
   /** @param {string} dataUrl @param {string} fileName */
   function showSolidWorksPreviewFallback(dataUrl, fileName) {
+    const badge = document.getElementById('sw-preview-badge-text');
+    if (badge) badge.textContent = activeFormat === 'SC'
+      ? 'SolidCraft Preview (No cached preview.bin)'
+      : 'Preview Thumbnail (No cached 3D mesh)';   
     if (typeof document === 'undefined') return;
     const wrap = document.getElementById('sw-preview-fallback');
     const img = /** @type {HTMLImageElement | null} */ (document.getElementById('sw-preview-img'));
@@ -260,6 +266,7 @@ export function bootstrapCadStudio() {
     if (stlWorker) { stlWorker.terminate(); stlWorker = null; }
     if (solidworksWorker) { solidworksWorker.terminate(); solidworksWorker = null; }
     if (meshWorker) { meshWorker.terminate(); meshWorker = null; }
+    if (scWorker) { scWorker.terminate(); scWorker = null; }  // ← nuevo
   }
 
   // -------------------------------------------------------------------------
@@ -742,6 +749,8 @@ export function bootstrapCadStudio() {
       dispatchSolidWorksWorker(buffer, activeFileName, loadId, cacheKey, tokenId, requestId);
     } else if (kind === 'mesh') {
       dispatchMeshWorker(activeFormat, buffer, activeFileName, loadId, cacheKey, tokenId, requestId);
+    } else if (kind === 'sc') {  // ← nuevo
+      dispatchScWorker(buffer, activeFileName, loadId, cacheKey, requestId);
     } else {
       dispatchStepWorker(buffer, activeFileName, loadId, cacheKey, requestId);
     }
@@ -780,6 +789,33 @@ export function bootstrapCadStudio() {
       [buffer]
     );
   }
+
+  /** @type {Worker | null} */
+  let scWorker = null;
+
+  function dispatchScWorker(buffer, fileName, loadId, cacheKey, requestId) {
+    if (scWorker) scWorker.terminate();
+    scWorker = new Worker(WORKER_PATHS.sc);
+    scWorker.onmessage = (e) => {
+      const msg = e.data;
+      if (!msg || (msg.loadId && msg.loadId !== activeLoadId)) return;
+      if (msg.type === 'SC_PARSE_ERROR') {
+        showLoadError(msg.message || 'SolidCraft parsing failed', requestId);
+        return;
+      }
+      if (msg.type === 'SC_PARSE_SUCCESS' && msg.result) {
+        msg.result.fileName = fileName;
+        msg.result.format = 'SC';
+        finalizeLoadedModel(msg.result, { cacheKey, buffer: null, requestId, isCached: false });
+      }
+    };
+    scWorker.onerror = (err) => {
+      if (loadId !== activeLoadId) return;
+      if (scWorker) { scWorker.terminate(); scWorker = null; }
+      showLoadError(`SolidCraft worker error: ${err.message || 'Unexpected crash'}`, requestId);
+    };
+    scWorker.postMessage({ type: 'PARSE_SC', buffer, fileName, loadId }, [buffer]);
+  }   
 
   /** @param {ArrayBuffer} buffer @param {string} fileName @param {number} loadId @param {string} cacheKey @param {string | null} requestId */
   function dispatchStlWorker(buffer, fileName, loadId, cacheKey, requestId) {

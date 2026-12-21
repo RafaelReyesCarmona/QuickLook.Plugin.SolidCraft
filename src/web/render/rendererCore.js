@@ -105,6 +105,7 @@ export function detectCadFormat(name) {
   if (ext === 'brep') return 'BREP';
   if (ext === 'sldprt') return 'SLDPRT';
   if (ext === 'sldasm') return 'SLDASM';
+  if (ext === 'sc') return 'SC';
   return 'STEP';
 }
 

@@ -16,7 +16,8 @@ namespace QuickLook.Plugin.StepViewer
         {
             ".step", ".stp", ".p21", ".iges", ".igs", ".brep",
             ".sldprt", ".sldasm",
-            ".stl", ".3mf", ".obj", ".ply", ".glb", ".gltf"
+            ".stl", ".3mf", ".obj", ".ply", ".glb", ".gltf",
+            ".sc"
         };
 
         internal static bool IsSupportedExtension(string pathOrExtension)

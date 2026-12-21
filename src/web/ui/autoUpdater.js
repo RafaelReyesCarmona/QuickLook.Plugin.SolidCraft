@@ -97,7 +97,7 @@ export function resolveBinaryAssetUrl(release) {
  * }} [deps]
  */
 export function createAutoUpdater(deps = {}) {
-  const repo = deps.repo || 'Mostafa214/QuickLook.Plugin.StepViewer';
+  const repo = deps.repo || 'RafaelReyesCarmona/QuickLook.Plugin.SolidCraft';
   let currentVersion = deps.currentVersion || APP_CURRENT_VERSION;
   const checkIntervalMs = deps.checkIntervalMs || 12 * 60 * 60 * 1000;
   /** @type {any} */

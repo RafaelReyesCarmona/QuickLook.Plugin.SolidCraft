@@ -446,6 +446,53 @@ namespace QuickLook.Plugin.StepViewer
                 return false;
             }
         }
+        /// <summary>
+        /// Validates SolidCraft Design (.sc) container files by checking ZIP local header (PK\x03\x04)
+        /// and verifying the presence of SolidCraft-specific entries (cache/ directory or manifest).
+        /// </summary>
+        public static bool IsScFile(string path)
+        {
+            if (string.IsNullOrEmpty(path) || !File.Exists(path))
+                return false;
+
+            try
+            {
+                var fi = new FileInfo(path);
+                if (fi.Length < 30)
+                    return false;
+
+                using (var stream = OpenReadStream(path))
+                {
+                    byte[] magic = new byte[4];
+                    if (stream.Read(magic, 0, 4) != 4)
+                        return false;
+
+                    if (magic[0] != 0x50 || magic[1] != 0x4B || magic[2] != 0x03 || magic[3] != 0x04)
+                        return false;
+
+                    stream.Position = 0;
+                    using (var archive = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true))
+                    {
+                        foreach (var entry in archive.Entries)
+                        {
+                            string normalized = entry.FullName.Replace('\\', '/').TrimStart('/');
+                            if (normalized.StartsWith("cache/", StringComparison.OrdinalIgnoreCase) ||
+                                normalized.StartsWith("models/", StringComparison.OrdinalIgnoreCase) ||
+                                normalized.EndsWith(".scmanifest", StringComparison.OrdinalIgnoreCase))
+                            {
+                                return true;
+                            }
+                        }
+                        return false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                StepViewerControl.Log($"IsScFile error ({path}): {ex.Message}");
+                return false;
+            }
+        }   
 
         /// <summary>
         /// Validates binary glTF (.glb) files by checking 'glTF' magic and version 2 header.
@@ -1300,6 +1347,8 @@ namespace QuickLook.Plugin.StepViewer
                 case ".sldprt":
                 case ".sldasm":
                     return IsSolidWorksFile(path);
+                case ".sc":
+                    return IsScFile(path);   
                 default:
                     // Unknown or ambiguous extension: sequential magic-byte/header probing
                     return IsStepFile(path) ||
@@ -1311,7 +1360,8 @@ namespace QuickLook.Plugin.StepViewer
                            IsGltfFile(path) ||
                            IsPlyFile(path) ||
                            IsObjFile(path) ||
-                           IsSolidWorksFile(path);
+                           IsSolidWorksFile(path) ||
+                           IsScFile(path);
             }
         }
 
@@ -1406,6 +1456,14 @@ namespace QuickLook.Plugin.StepViewer
                         }
                         break;
 
+                    case ".sc":
+                        if (IsScFile(path))
+                        {
+                            PopulateScMetadata(metadata);
+                            return metadata;
+                        }
+                        break;
+
                     default:
                         // Unknown or ambiguous extension: sequential probing
                         if (TryPopulateBrepMetadata(path, metadata)) return metadata;
@@ -1417,6 +1475,7 @@ namespace QuickLook.Plugin.StepViewer
                         if (IsPlyFile(path)) { PopulatePlyMetadata(metadata); return metadata; }
                         if (IsObjFile(path)) { PopulateObjMetadata(metadata); return metadata; }
                         if (IsSolidWorksFile(path)) { PopulateSolidWorksMetadata(ext, metadata); return metadata; }
+                        if (IsScFile(path)) { PopulateScMetadata(metadata); return metadata; }
                         PopulateStepMetadata(path, metadata);
                         return metadata;
                 }
@@ -1562,6 +1621,13 @@ namespace QuickLook.Plugin.StepViewer
             metadata.LengthUnit = "METRE";
         }
 
+        private static void PopulateScMetadata(StepMetadata metadata)
+        {
+            metadata.Format = "SC";
+            metadata.Schema = "SolidCraft Design";
+            metadata.OriginatingSystem = "SolidCraft";
+            metadata.LengthUnit = "MILLIMETRE";
+        }   
         private static void ParseIgesMetadataContent(string content, StepMetadata metadata)
         {
             if (string.IsNullOrEmpty(content))
