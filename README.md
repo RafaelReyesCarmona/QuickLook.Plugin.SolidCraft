@@ -192,42 +192,42 @@ When a newer release is published on GitHub:
                                  │
      ┌───────────────────────────┼───────────────────────────┐
      │ WebView2 (Chromium Embedded, strict CSP, offline local-first)
-     │                           │                           │   
+     │                           │                                 │   
 [STL / 3MF / OBJ / PLY / GLB] [SLDPRT / SLDASM] [STEP / IGES / BREP]
-│ │ │
-▼ ▼ ▼
+              │                     │                    │
+              ▼                     ▼                    ▼
 ┌─────────────────────┐ ┌─────────────────────────┐ ┌─────────────────────────┐
-│ stlWorker.js & │ │ solidworksWorker.js │ │ stepWorker.js │
-│ meshWorker.js │ │ ├── DisplayLists │ │ ├── occt-import-js.wasm│
-│ ├── Zero-Copy │ │ ├── COMPINSTANCETREE │ │ ├── B-Rep Face Colors │
-│ └── Feature Detect │ │ └── PreviewPNG Fallback│ │ └── Crease HLR Edges │
+│ stlWorker.js &      │ │ solidworksWorker.js     │ │ stepWorker.js           │
+│ meshWorker.js       │ │ ├── DisplayLists        │ │ ├── occt-import-js.wasm │
+│ ├── Zero-Copy       │ │ ├── COMPINSTANCETREE    │ │ ├── B-Rep Face Colors   │
+│ └── Feature Detect  │ │ └── PreviewPNG Fallback │ │ └── Crease HLR Edges    │
 └────────┬────────────┘ └────────────┬────────────┘ └────────────┬────────────┘
-│ │ │
-│ ┌─────────────────────────┘ │
-│ │ │
-▼ ▼ ▼
+         │                           │                           │
+         │ ┌─────────────────────────┘                           │
+         │ │                                                     │
+         ▼ ▼                                                     ▼
 ┌─────────────────────────┐
-│ scWorker.js │
-│ ├── fflate (ZIP) │
-│ ├── SCMESH02 parser │
-│ │ (positions + norm) │
-│ ├── Index detection │
-│ │ (future-proof) │
-│ └── thumbnail.png │
-│ fallback │
+│ scWorker.js             │
+│ ├── fflate (ZIP)        │
+│ ├── SCMESH02 parser     │
+│ │ (positions + norm)    │
+│ ├── Index detection     │
+│ │ (future-proof)        │
+│ └── thumbnail.png       │
+│ fallback                │
 └────────────┬────────────┘
-│
-▼
+             │
+             ▼
 ┌─────────────────────────────────────────────────────────────────────────────────┐
-│ Three.js 0.187.0 ESM + esbuild Studio (Assets/dist/app.bundle.js + chunks) │
-│ ├── cadStore.js & modelCache.js (Split-store ModelCache_v8 IndexedDB) │
-│ ├── rendererCore.js & ssaoPipeline.js (AgX Tone Mapping, Bilateral MSAA SSAO) │
-│ ├── sectionEngine.js (Capture-phase Dual-Plane Drag + Stencil Caps) │
-│ ├── explodedView.js (Grounded Anchor + AABB Collision Separation) │
-│ ├── measureEngine.js (3D Snaps, Rubberband, ΔX/ΔY/ΔZ, Pin Badges) │
-│ ├── cadAnalysisEngine.js (MeshBVH Collision, CoM, Draft/Overhang) │
-│ ├── blueprintSvgEngine.js (BVH HLR + 300 DPI PNG / PDF / SVG) │
-│ └── captureStudioEngine.js & cadInteractionsEngine.js (Export, BOM CSV) │
+│ Three.js 0.187.0 ESM + esbuild Studio (Assets/dist/app.bundle.js + chunks)      │
+│ ├── cadStore.js & modelCache.js (Split-store ModelCache_v8 IndexedDB)           │
+│ ├── rendererCore.js & ssaoPipeline.js (AgX Tone Mapping, Bilateral MSAA SSAO)   │
+│ ├── sectionEngine.js (Capture-phase Dual-Plane Drag + Stencil Caps)             │
+│ ├── explodedView.js (Grounded Anchor + AABB Collision Separation)               │
+│ ├── measureEngine.js (3D Snaps, Rubberband, ΔX/ΔY/ΔZ, Pin Badges)               │
+│ ├── cadAnalysisEngine.js (MeshBVH Collision, CoM, Draft/Overhang)               │
+│ ├── blueprintSvgEngine.js (BVH HLR + 300 DPI PNG / PDF / SVG)                   │
+│ └── captureStudioEngine.js & cadInteractionsEngine.js (Export, BOM CSV)         │
 └─────────────────────────────────────────────────────────────────────────────────┘
 
 ### Build & Test Commands
