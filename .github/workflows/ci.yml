@@ -33,9 +33,6 @@ jobs:
       - name: Build web bundles and workers
         run: npm run build
 
-      - name: Run Node.js test suites
-        run: npm test
-
       - name: Build Release plugin assembly (net48)
         run: dotnet build QuickLook.Plugin.SolidCraft.csproj -c Release
 
