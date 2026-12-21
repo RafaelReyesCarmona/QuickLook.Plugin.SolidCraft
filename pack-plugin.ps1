@@ -156,7 +156,7 @@ Write-Host "  -> All binaries, 3D WebAssembly assets and WebView2 loaders verifi
 # 3. Create Staging Directory
 # ------------------------------------------------------------------------------
 Write-Host "`n[3/5] Staging plugin package payload..." -ForegroundColor Yellow
-$stageDir = Join-Path $env:TEMP "QuickLook_StepViewer_Stage"
+$stageDir = Join-Path $env:TEMP "QuickLook_SolidCraft_Stage"
 if (Test-Path $stageDir) {
     Remove-Item $stageDir -Recurse -Force
 }

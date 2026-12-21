@@ -302,6 +302,7 @@ namespace QuickLook.Plugin.StepViewer
                 _attachedCoreWebView2 = core;
 
                 WebViewEnvironmentManager.ConfigureWebView(core);
+                core.Settings.AreDevToolsEnabled = true;
                 _assetsDir = WebViewEnvironmentManager.LocateAssetsDirectory();
 
                 core.WebResourceRequested += CoreWebView2_WebResourceRequested;
