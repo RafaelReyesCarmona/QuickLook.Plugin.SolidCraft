@@ -1,98 +1,117 @@
-# QuickLook.Plugin.StepViewer (v4.5.1)
+# QuickLook.Plugin.SolidCraft (v1.0.0)
 
-> **High-Performance 3D CAD, SolidWorks & Mesh Inspection Studio directly inside Windows Explorer.**  
-> Built for [QuickLook](https://github.com/QL-Win/QuickLook): select any supported CAD or mesh file (`.step`, `.stp`, `.p21`, `.iges`, `.igs`, `.brep`, `.sldprt`, `.sldasm`, `.stl`, `.3mf`, `.obj`, `.ply`, `.glb`, `.gltf`) and press **Spacebar** for instant local-first inspection.
+> **High-Performance 3D CAD, SolidWorks, SolidCraft & Mesh Inspection Studio directly inside Windows Explorer.**  
+> Built for [QuickLook](https://github.com/QL-Win/QuickLook): select any supported CAD or mesh file (`.step`, `.stp`, `.p21`, `.iges`, `.igs`, `.brep`, `.sldprt`, `.sldasm`, `.sc`, `.stl`, `.3mf`, `.obj`, `.ply`, `.glb`, `.gltf`) and press **Spacebar** for instant local-first inspection.
 
-[![Version: 4.5.1](https://img.shields.io/badge/Version-4.5.1-EA580C.svg?style=flat-square&logo=github)](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/latest)
+[![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-EA580C.svg?style=flat-square&logo=github)](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![QuickLook Plugin](https://img.shields.io/badge/QuickLook-Plugin-2ea44f?style=flat-square&logo=windows)](https://github.com/QL-Win/QuickLook)
-[![Formats: 11 Families (14 Extensions)](https://img.shields.io/badge/Formats-11%20Families%20(14%20Ext)-0EA5E9.svg?style=flat-square)](#-supported-formats-11-families-14-extensions)
-[![Verification: 525 C# + 41 Node Suites](https://img.shields.io/badge/Tests-525%20C%23%20%2B%2041%20Node%20Suites-10B981.svg?style=flat-square&logo=githubactions)](.github/workflows/ci.yml)
+[![Formats: 12 Families (15 Extensions)](https://img.shields.io/badge/Formats-12%20Families%20(15%20Ext)-0EA5E9.svg?style=flat-square)](#-supported-formats-12-families-15-extensions)
 [![Core: .NET 4.8 | Three.js 0.187.0 ESM](https://img.shields.io/badge/Core-.NET%204.8%20%7C%20Three.js%200.187.0%20ESM-512BD4.svg?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
+[![Fork](https://img.shields.io/badge/Fork-QuickLook.Plugin.StepViewer-6C5CE7.svg?style=flat-square&logo=github)](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer)
 
 ---
 
-![QuickLook StepViewer v4.5.1 360-Degree Exploded Turntable & ISO 7200 Overlay](docs/images/v45_turntable_preview.gif)
-
-*Live v4.5.1 capture on a 6-body Planetary Actuator STEP assembly: RealView PBR Studio reflections, Axial-Y Exploded View animation, synchronized telemetry HUD pills, and docked ISO 7200 architectural strip.*  
-**720p H.264 Video Demo:** [Watch / Download `v45_turntable_demo.mp4` (360° Turntable & Exploded HUD)](docs/images/v45_turntable_demo.mp4)
+> **Fork of [QuickLook.Plugin.StepViewer](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer) by [Mostafa Azimi](https://github.com/Mostafa214).**  
+> This fork adds native **SolidCraft Design (`.sc`)** file support and is maintained independently at [RafaelReyesCarmona/QuickLook.Plugin.SolidCraft](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft).
 
 ---
 
-## What's New in Version 4.5.1 (Builds on v4.5.0)
+## What's New in Version 1.0.0 (Fork Baseline: v4.5.1)
 
-* **Zero-Overlap ISO 7200 / ISO 128-30 / ASME Y14.3 Capture Sheets:** Deterministic docked `architectural_strip`, `floating_card`, and `clean_studio` sheet modes (`light_paper`, `dark_studio`, `match`), 3 HUD scale tiers (`compact`, `standard`, `large`), calibrated scale bars inside the `TOP` view margin, ISO-E 1st-angle vs ASME-A 3rd-angle symbols, luminance-aware logo backing pills, wrapped multi-material designations, and smart unit mass formatting (`g` / `kg` / `lb`).
-* **True ISO-E / ASME-A 4-Up Sheets & Safe-Zone Framing:** Reorders 4-View quadrants automatically to ISO-E (`Front | Left | Top | Isometric`) or ASME-A (`Top | Right | Front | Isometric`), locks shared ISO 5455 orthographic scaling, suppresses floor planes on ortho panels while preserving RealView reflections on Isometric, draws calibrated overall dimensions, and applies `setViewOffset` safe-zone framing for unobstructed Hero PNGs and live `#capture-strip-guide` previews.
-* **Synchronized Turntable Video HUD & Multi-View Shot Pack:** Composites real-time angle/explode telemetry pills and the bottom ISO 7200 architectural footer directly into 360-degree `.webm` captures (exported alongside H.264 `.mp4` / `.gif`), forwards layout options across `.zip` Client Shot Packs, and keeps 2D Blueprint Studio's RealView Isometric inset cleanly isolated with live multi-material assembly mass readout.
+* **Native SolidCraft Design (`.sc`) Support:** New `scWorker.js` Web Worker parses SolidCraft ZIP containers, reads `cache/preview.bin` (SCMESH02 format: positions f64 + normals f64) for future 3D rendering, and falls back to `cache/thumbnail.png` for instant 2D preview.
+* **Rebranded & Re-homed:** All references, auto-update URLs, plugin namespace, and deployment paths updated to `QuickLook.Plugin.SolidCraft`.
 
-### v4.5.0 Foundation Highlights
-* **Free CAD Trackball Orbit, Zoom-to-Cursor & Non-Destructive Up-Axis Frame:** Gimbal-free quaternion rotation (`Free` / `Turntable`), cursor-anchored zoom, `Normal To` (`N`) face alignment, interactive 3D ViewCube + triad, and `Auto / Y-Up / Z-Up / Flip` floor alignment preserving true raw CAD metrology.
-* **RealView Studio v3 & Kawase Blur Reflector:** 5 procedural HDR PMREM environments (`Studio`, `Showroom`, `Dark Steel`, `Warm Workshop`, `Technical White`), environment rotation, Kawase floor blur and reflectivity controls, and WebGL2 GTAO / bilateral SSAO.
-* **Dedicated 2D Blueprint Studio (`D`), True Vector PDF 1.4 & Layered R12 `.DXF`:** Fullscreen pan/zoom drawing studio supporting A4/A3/A2 sheets, circular hole `diameter` centermarks and callouts, Hybrid RealView isometric inset, editable ISO 7200 title block with offline `uqr` QR passport, Vector PDF 1.4, and layered AutoCAD R12 `.DXF`.
-* **Capture Studio Pro, 360 `.webm` Turntable & `.zip` Client Shot Pack:** Studio/Review/Spec Sheet presets, alpha shadow ground isolation, 360-degree `.webm` turntable recorder, and multi-view `.zip` Client Shot Pack exports.
-* **SolidWorks Intelligence, Wall Thickness DFM & 4-Tab Workbench:** Clean-room `.SLDPRT`/`.SLDASM` FeatureManager, mates, configurations, and custom properties; BVH Wall Thickness DFM heatmap; `[` / `]` section nudging; collapsible/resizable right drawer (`320px-480px`); and native Windows host upgrades (`SAVE_FILE` across `.dxf`/`.zip`/`.webm`/`.pdf`, remembered export folder, `"Show in Explorer"` toast action, hardened `"Reveal in Explorer"` / `"Open in CAD"`, and SolidWorks `PreviewPNG` guardrail preview).
+### Inherited from v4.5.1 (Upstream StepViewer)
+* **Zero-Overlap ISO 7200 / ISO 128-30 / ASME Y14.3 Capture Sheets**, True ISO-E / ASME-A 4-Up Sheets, Synchronized Turntable Video HUD.
+* **Free CAD Trackball Orbit, RealView Studio v3, 2D Blueprint Studio, Capture Studio Pro, SolidWorks Intelligence.**
 
 ---
 
-## Architecture & Highlights (v4.0.0 - v4.5.1)
+## SolidCraft Design (`.sc`) Support
+
+### Overview
+
+SolidCraft is an open-source parametric CAD application by [Tangency Labs](https://github.com/tangency-labs/solidcraft). Its native `.sc` format is a **deflate ZIP archive** containing multiple representations of 3D geometry at different fidelity levels.
+
+### Container Structure
+
+| Entry | Format Tag | Content |
+|-------|-----------|---------|
+| `container.json` | `solidcraft-container/1` | Container version marker |
+| `document.json` | `solidcraft/N` | Parametric feature history (NOT geometry) |
+| `cache/model.json` | `solidcraft-model-cache/10` | Body index, byte slices into `bodies.bin`, SHA-256 hashes |
+| `cache/bodies.bin` | `SCBREP05` | Exact B-Rep (analytic + NURBS surfaces) — **not parseable** without the `solidcore` kernel |
+| `cache/preview.json` | `solidcraft-preview/2` | Preview mesh metadata (names, offsets, lengths) |
+| `cache/preview.bin` | `SCMESH02` | Display mesh: positions (f64) + normals (f64). **No triangle indices in current format.** |
+| `cache/thumbnail.png` | PNG | Rendered isometric preview (240×180 or 512×384) |
+
+### Current Implementation (Tier 1: Thumbnail Preview)
+
+Since `SCMESH02` does **not** serialize triangle indices (only positions and normals), interactive 3D rendering is not yet possible. The plugin displays the embedded `thumbnail.png` as a static 2D preview with an informative badge.
+
+**How it works:**
+1. `scWorker.js` validates ZIP magic (`PK\x03\x04`)
+2. Decompresses with `fflate`
+3. Attempts `cache/preview.bin` → `parseSCMESH()`:
+   - Parses SCMESH02 header (magic, vertex_count, triangle_count, index_count)
+   - Parses positions (f64 → Float32Array)
+   - Parses normals (f64 → Float32Array)
+   - Searches for u32 indices after normals
+   - **If indices found** → returns renderable 3D mesh (future-proof)
+   - **If no indices** (current SCMESH02) → returns `null` → fallback
+4. Falls back to `cache/thumbnail.png` → data URL → displayed in the preview viewport
+
+### Future (Tier 2: Interactive 3D)
+
+The parser is **already prepared** for when SolidCraft adds triangle indices to the preview format (SCMESH03 or SCMESH02+indices). No code changes will be needed — the parser validates the first 9 u32 values after normals and automatically renders if they are valid vertex indices.
+
+**Upstream request:** [File an issue at tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) requesting u32 triangle indices in `preview.bin`.
+
+### For Interactive 3D (Workaround)
+
+Export your SolidCraft design to `.stl`, `.step`, `.obj`, or `.glb` from SolidCraft (`File → Export`) and open that file with the plugin for full interactive 3D inspection.
+
+---
+
+## Architecture & Highlights (Inherited from v4.0.0 - v4.5.1)
 
 ### 1. Three.js 0.187.0 ESM Architecture, AgX + MSAA SSAO & Persistent WebView2
-* **Modular ES2022 + `esbuild` Pipeline (`src/web/`):** Rebuilt the entire viewer from legacy global scripts into JSDoc-checked ES modules (`core/`, `loaders/`, `render/`, `tools/`, `ui/`, `workers/`, and `main.js`) bundled into `Assets/dist/app.bundle.js` with dynamic lazy export chunks (`Assets/dist/chunks/`) and 6 dedicated IIFE Web Workers (`Assets/dist/workers/`).
-* **AgX Studio Rendering & Bilateral SSAO:** Upgraded to **Three.js `0.187.0`**, **`three-mesh-bvh@0.10.0`**, and **`fflate@0.8.3`** with `THREE.ColorManagement.enabled = true`, native `THREE.AgXToneMapping`, `THREE.SRGBColorSpace`, and MSAA + depth-aware bilateral Screen-Space Ambient Occlusion.
-* **Persistent WebView2 Profile & `ModelCache_v8`:** Uses `%LOCALAPPDATA%\QuickLook.Plugin.StepViewer\WebView2_Profile` to retain OpenCASCADE WASM bytecode compilation, split-store `ModelCache_v8` IndexedDB geometry (`{ normal, vertexColors }` intact), and theme/unit preferences across QuickLook restarts.
-* **Instant Viewport & Shadow Synchronization:** Hiding, isolating, ghosting, exploding, or recoloring parts immediately invalidates the shadow map and triggers rendering without moving the camera; removed duplicate sRGB linearization for accurate custom swatches.
-
-![Industrial Dark CAD Workbench with RealView PBR Studio and Model Tree](docs/images/v45_realview_dark_studio.png)
+* **Modular ES2022 + `esbuild` Pipeline (`src/web/`):** JSDoc-checked ES modules (`core/`, `loaders/`, `render/`, `tools/`, `ui/`, `workers/`, and `main.js`) bundled into `Assets/dist/app.bundle.js` with dynamic lazy export chunks and 7 dedicated IIFE Web Workers (`Assets/dist/workers/`).
+* **AgX Studio Rendering & Bilateral SSAO:** Three.js `0.187.0`, `three-mesh-bvh@0.10.0`, `fflate@0.8.3`, `THREE.ColorManagement.enabled = true`, native `THREE.AgXToneMapping`, `THREE.SRGBColorSpace`, MSAA + bilateral SSAO.
+* **Persistent WebView2 Profile & `ModelCache_v8`:** Uses `%LOCALAPPDATA%\QuickLook.Plugin.SolidCraft\WebView2_Profile` to retain OpenCASCADE WASM bytecode, split-store IndexedDB geometry, and preferences across QuickLook restarts.
 
 ---
 
 ### 2. Native SolidWorks Support (`.SLDPRT` & `.SLDASM`) & Grounded Exploded Assemblies
-* **Zero-Install SolidWorks Parsing:** Clean-room parser (`solidworksWorker.js`) decodes modern SolidWorks containers and OLE2/`__ZLB` streams, unwinding `DisplayLists` (`uoTempBodyTessData_c` / `uoTempFaceTessData_c`) into 3D meshes with per-body and per-face `COLORREF` appearance colors.
-* **Assembly Hierarchy & Sandboxed Sibling Streaming:** Reads `COMPINSTANCETREE` and `swTransform` matrices to load virtual components and external sibling `.SLDPRT` files over a sandboxed same-directory endpoint (`https://cad-stream.local/cad-sibling`), with `PreviewPNG` fallback when cached tessellation is absent.
-* **BOM CSV Export & Copy:** One-click `Export BOM CSV` (`SAVE_FILE` with Topmost-safe `SaveFileDialog`) and `Copy BOM` (`COPY_TEXT`) output part counts, dimensions, volumes, and assembly totals with formula-neutralized cells.
-* **Grounded, Collision-Free Exploded View (`X`):** Supports 2-stage (`0% -> 25% -> 100%`) Radial and Axial (`X`, `Y`, `Z`) explosion with trajectory guide trails, anchoring the lowest floor-resting component (`minY` invariant) and resolving pairwise AABB overlaps automatically.
-
-![Hero Architectural Strip Capture with Zero-Overlap ISO 7200 Footer and Safe-Zone Framing](docs/images/v45_hero_architectural_strip.png)
+* **Zero-Install SolidWorks Parsing:** Clean-room parser (`solidworksWorker.js`) decodes modern containers and OLE2/`__ZLB` streams.
+* **Assembly Hierarchy & Sandboxed Sibling Streaming:** Reads `COMPINSTANCETREE` and `swTransform` matrices.
+* **BOM CSV Export & Copy.**
+* **Grounded, Collision-Free Exploded View (`X`).**
 
 ---
 
 ### 3. Capture-Phase Dual-Plane Quarter-Cut Section (`S`)
-* **Direct Whole-Plane & Handle Dragging:** Pointer handlers attach in the `{ capture: true }` phase with relative grab-offset tracking so you can click and drag anywhere on the Primary or Secondary translucent cutting planes (or their top handles) smoothly without fighting `OrbitControls` or causing initial cursor jumps.
-* **Disjoint Stencil Bitmasks (`0x01` / `0x02`):** Eliminates cross-plane cap bleeding during Quarter Cuts, paired with `15°` tilt snapping, numeric offset input, and high-contrast Dark & Light handles (Engineering Orange `#F97316` Primary and Electric Sky Blue `#0EA5E9` Secondary).
-
-![Studio Light Workbench with Dual-Plane X+Z Quarter-Cut Section and Per-Body Stencil Caps](docs/images/v45_section_explode_dfm.png)
+* Direct whole-plane dragging, disjoint stencil bitmasks, 15° tilt snapping.
 
 ---
 
 ### 4. Smart Measure v2 & 3D Inspection Overhaul (`M`)
-
-* **Single-Click Precision Snapping:** Eliminated duplicate pointer listeners and added `depthTest: false` color-coded 3D snap markers scaled dynamically across `10 mm` to `2000 mm` models (Corner, Midpoint, Cylindrical Hole / Boss Center with rim ring, Edge highlight, Planar Face normal).
-* **Live Rubberband & ΔX / ΔY / ΔZ Component Triad:** Moving between Point 1 and Point 2 previews an orange dashed rubberband and viewport-clamped delta readout (`L`, `ΔX`, `ΔY`, `ΔZ`); completed measurements render 3D pins, offset CAD dimension arrows, dashed orthogonal delta triad legs, and persistent camera-tracked `.measure-pin-badge` pills.
-* **Pro Inspection Modes:** Includes **Wall Thickness** (BVH inward ray probe), **Min Clearance** (shortest distance between two bodies), **3-Point Angle**, and **Arc / Fillet Radius**.
+* Single-click precision snapping, live rubberband, ΔX/ΔY/ΔZ triad, wall thickness, min clearance, 3-pt angle, arc R.
 
 ---
 
-### 5. Draft Analysis (`Pick Face Normal`), Printability & 2D Blueprint Studio (`D`)
-* **Draft Angle Heatmap (`Pick Face Normal`):** Click any model face (even when Draft Heatmap is initially off) to set its world normal as the molding pull vector with a 3D pull arrow and Safe (`> 3°`) / Warning (`0° - 3°`) / Undercut (`< 0°`) color shading.
-* **BVH Exact Mesh Collision & Volumetric CoM:** Upgrades assembly interference detection to AABB broad-phase + `MeshBVH` narrow-phase triangle intersection, paired with signed-tetrahedron volumetric Center of Mass calculation.
-* **3D Printability & Mass/Infill Estimator (`P`):** Overhang heatmap (`15° - 75°`), Open / Non-Manifold boundary edge visualizer, and Mass/Infill presets (`15%`, `20%`, `50%`, `100%`) calculating part mass, 1.75 mm filament length (`m`), UV Resin volume (`mL`), and 1 kg spool usage.
-* **2D Blueprint Studio:** Interactive ISO 5457 / ASME Y14.5 4-view drawing preview with BVH-accelerated Hidden Line Removal (dashed hidden edges), First-Angle (`ISO-E`) / Third-Angle (`ASME-A`) toggle, Hybrid RealView 3D shaded inset, live multi-body assembly mass, Metric / Imperial units, and **300 DPI PNG**, **Vector PDF 1.4**, **SVG**, and **Layered R12 DXF** export.
-
-![2D Drafting & Blueprint Studio with ISO-E Projection, RealView 3D Inset & ISO 7200 Title Block](docs/images/v45_blueprint_2d_studio.png)
+### 5. Draft Analysis, Printability & 2D Blueprint Studio (`D`)
+* Draft angle heatmap, BVH mesh collision, volumetric CoM, overhang heatmap, 3D print estimator, 2D Blueprint Studio with Vector PDF / SVG / DXF export.
 
 ---
 
 ### 6. Capture Studio Pro, 4-Up ISO 7200 Sheets (`K`) & `Ctrl+K` Command Palette
-* **3 Dedicated Export Modes & Sheet Styles:** Switch between **Architectural Strip**, **Floating Card**, and **Clean Studio** across **Light Paper**, **Dark Studio**, and **Match Theme** with `1x` / `2x HD` / `4K Ultra` output.
-* **ISO-E / ASME-A 4-Up Engineering Sheet & Turntable Video HUD:** Shared ISO 5455 orthographic scaling, overall silhouette dimensions, luminance-aware logo backing pills, QR Part Passport, 360-degree `.webm` turntable overlays, and multi-view `.zip` Client Shot Packs.
-* **Reliable Windows Clipboard & Save Dialogs:** File export supports **PNG**, **JPEG**, **WebP**, **WebM**, and **ZIP**, while **Copy Image** automatically converts payloads to PNG for Windows DIB clipboard compatibility and uses a Win32 `CF_DIB` + `PNG` fallback if `OleSetClipboard` returns `0x800401D0`.
-* **3D Format Conversion & `Ctrl+K` Launcher:** Convert any loaded model to **Binary STL**, **OBJ**, or **GLB**, or press `Ctrl+K` to search display modes (**Edges**, **Shaded**, **Wireframe**, **HLR**, **Matcap Studio**, **Zebra Stripes**), camera views, and tools.
-
-![4-View ISO-E Engineering Contact Sheet with Zero-Overlap ISO 7200 Title Block & Calibrated Dimensions](docs/images/v45_4view_iso7200_sheet.png)
+* 3 export modes, ISO-E/ASME-A 4-up sheets, turntable video, shot packs, 3D format conversion.
 
 ---
 
-## Supported Formats (11 Families, 14 Extensions)
+## Supported Formats (12 Families, 15 Extensions)
 
 | Format Family | Extensions | Worker / Parser Pipeline | Capabilities |
 | :--- | :--- | :--- | :--- |
@@ -101,7 +120,8 @@
 | **OpenCASCADE B-Rep** | `.brep` | `stepWorker.js` + `occt-import-js.wasm` | Native `DBRep_DrawableShape` / `CASCADE Topology` shapes |
 | **SolidWorks Part** | `.sldprt` | `solidworksWorker.js` | `DisplayLists` tessellation, per-face `COLORREF` colors, `PreviewPNG` fallback |
 | **SolidWorks Assembly** | `.sldasm` | `solidworksWorker.js` + `cad-sibling` | `COMPINSTANCETREE` transforms, virtual & sibling `.SLDPRT` resolution |
-| **STL** | `.stl` | `stlWorker.js` + `stlLoader.js` | Binary, padded binary (`<= 512 B`), `"solid "`-header binary, ASCII, VisCAM/Materialise color |
+| **SolidCraft Design** | `.sc` | `scWorker.js` + `fflate` | ZIP container, SCMESH02 preview (positions + normals), `thumbnail.png` fallback. 3D rendering ready for future index support. |
+| **STL** | `.stl` | `stlWorker.js` + `stlLoader.js` | Binary, padded binary, ASCII, VisCAM/Materialise color |
 | **3D Manufacturing Format** | `.3mf` | `meshWorker.js` + `fflate` | Compressed OPC package mesh & multi-part colors |
 | **Wavefront OBJ** | `.obj` (+ `.mtl`) | `meshWorker.js` | Polygon meshes, groups, sibling material colors |
 | **Stanford PLY** | `.ply` | `meshWorker.js` | ASCII and Binary Little-Endian vertex/face meshes |
@@ -115,20 +135,19 @@
 | Shortcut | Action | Description |
 | :---: | :--- | :--- |
 | **`Spacebar`** | **Preview / Close** | Instant QuickLook preview toggle in Windows Explorer |
-| **`Ctrl+K`** | **Command Palette** | Fuzzy search for tools, display modes (`HLR`, `Matcap`, `Zebra`), views, and units |
+| **`Ctrl+K`** | **Command Palette** | Fuzzy search for tools, display modes, views, and units |
 | **`1` - `4`** | **Standard Views** | Isometric (`1`), Top/Bottom (`2`), Front/Back (`3`), Right/Left (`4`) |
 | **`F` / `R`** | **Fit / Reset View** | Auto-fit model or reset to default isometric view |
-| **`O` / `U`** | **Projection / Units** | Toggle Orthographic / Perspective (`O`) or Unit selector (`mm`, `cm`, `m`, `in`, `ft`) (`U`) |
-| **`E` / `W`** | **Edges / Wireframe** | Toggle crease edges (`E`) or wireframe mesh (`W`) |
+| **`O` / `U`** | **Projection / Units** | Toggle Orthographic / Perspective or Unit selector |
+| **`E` / `W`** | **Edges / Wireframe** | Toggle crease edges or wireframe mesh |
 | **`B`** | **Bounding Box** | Toggle 3D bounding envelope and axis dimensions |
-| **`M`** | **Smart Measure v2** | Snapping, live rubberband, hole diameter, wall thickness, clearance, 3-pt angle, arc R |
-| **`S`** | **Section Cut** | Interactive Dual-Plane Quarter-Cut with capture-phase full-plane drag & tilt |
-| **`X`** | **Exploded View** | Grounded Radial & Axial X/Y/Z assembly explosion with trajectory trails |
-| **`T`** | **Model Tree** | Assembly hierarchy, BOM CSV export, Isolate (`I`), and Ghost X-ray (`G`) |
-| **`P` / `A` / `K`** | **Mass / Analysis / Capture** | Physical Properties (`P`), Draft/Overhang/Blueprint (`A`), Capture Studio (`K`) |
-| **`C` / Right-Click** | **Clear Active Tool** | Clear active measurement or dismiss tool highlight |
-| **`Esc`** | **Hierarchical Close** | Closes Context Menu -> Popover -> Modal -> Palette -> Drawer -> Tool -> Preview |
-| **`?`** | **Shortcuts Overlay** | Toggle interactive categorized keyboard shortcuts reference |
+| **`M`** | **Smart Measure v2** | Snapping, rubberband, hole diameter, wall thickness, clearance, angle, arc R |
+| **`S`** | **Section Cut** | Interactive Dual-Plane Quarter-Cut |
+| **`X`** | **Exploded View** | Grounded Radial & Axial assembly explosion |
+| **`T`** | **Model Tree** | Assembly hierarchy, BOM CSV export, Isolate, Ghost |
+| **`P` / `A` / `K`** | **Mass / Analysis / Capture** | Physical Properties, Draft/Overhang/Blueprint, Capture Studio |
+| **`Esc`** | **Hierarchical Close** | Closes Context Menu → Popover → Modal → Palette → Drawer → Tool → Preview |
+| **`?`** | **Shortcuts Overlay** | Toggle categorized keyboard shortcuts reference |
 
 ---
 
@@ -138,89 +157,98 @@
 > No build tools are required for end users. Download the `.qlplugin` package and open it with QuickLook.
 
 ### Method 1: QuickLook One-Click Install (Recommended)
-1. **[Download QuickLook.Plugin.StepViewer.qlplugin](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/latest/download/QuickLook.Plugin.StepViewer.qlplugin)** (and optionally [`QuickLook.Plugin.StepViewer.qlplugin.sha256`](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer/releases/latest/download/QuickLook.Plugin.StepViewer.qlplugin.sha256) to verify integrity).
-2. Select `QuickLook.Plugin.StepViewer.qlplugin` in Windows Explorer and press **Spacebar**.
+1. **[Download QuickLook.Plugin.SolidCraft.qlplugin](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/latest/download/QuickLook.Plugin.SolidCraft.qlplugin)** (and optionally [`QuickLook.Plugin.SolidCraft.qlplugin.sha256`](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/latest/download/QuickLook.Plugin.SolidCraft.qlplugin.sha256) to verify integrity).
+2. Select `QuickLook.Plugin.SolidCraft.qlplugin` in Windows Explorer and press **Spacebar**.
 3. Click **Install**, then restart QuickLook from the system tray icon (**Restart**).
 4. Highlight any supported CAD or mesh file and press **Spacebar**.
 
 ### Method 2: In-App 1-Click Auto-Updater
 When a newer release is published on GitHub:
-1. An update pill (`Update to v4.X.X`) appears in the bottom-right HUD (or click the version pill to check manually).
+1. An update pill appears in the bottom-right HUD.
 2. Click the info button to inspect release highlights.
-3. Click the update button to download, verify the out-of-band SHA-256 checksum, validate archive entries against Zip-Slip/Zip-Bomb limits, and apply with an atomic QuickLook restart.
+3. Click the update button to download, verify SHA-256, and apply with an atomic QuickLook restart.
 
 ### Method 3: Manual Installation
-1. Download `QuickLook.Plugin.StepViewer.qlplugin` and rename `.qlplugin` to `.zip`.
-2. Extract its contents into a folder named `QuickLook.Plugin.StepViewer` inside your QuickLook plugin directory:
-   * **Installer / Portable:** `%APPDATA%\pooi.moe\QuickLook\QuickLook.Plugin\QuickLook.Plugin.StepViewer\`
-   * **Microsoft Store:** `%LOCALAPPDATA%\Packages\21090PaddyXu.QuickLook_egxr34yet59cg\LocalCache\Roaming\pooi.moe\QuickLook\QuickLook.Plugin\QuickLook.Plugin.StepViewer\`
+1. Download `QuickLook.Plugin.SolidCraft.qlplugin` and rename `.qlplugin` to `.zip`.
+2. Extract its contents into a folder named `QuickLook.Plugin.SolidCraft` inside your QuickLook plugin directory:
+   * **Installer / Portable:** `%APPDATA%\pooi.moe\QuickLook\QuickLook.Plugin\QuickLook.Plugin.SolidCraft\`
+   * **Microsoft Store:** `%LOCALAPPDATA%\Packages\21090PaddyXu.QuickLook_egxr34yet59cg\LocalCache\Roaming\pooi.moe\QuickLook\QuickLook.Plugin\QuickLook.Plugin.SolidCraft\`
 3. Restart QuickLook.
 
 ---
 
 ## Architecture & Build from Source
-
-```
-                         Windows Explorer (Spacebar)
-                                     │
-                                     ▼
-                           QuickLook Host Process
-                                     │
-                                     ▼
-        QuickLook.Plugin.StepViewer (C# .NET Framework 4.8 / WPF)
-        ├── StepMetadataParser.cs   (Header & CFBF/OLE2 Validation across 14 extensions)
-        ├── WebViewEnvironmentManager.cs (Persistent Profile + CSP + cad-stream.local)
-        ├── SnapshotExportService.cs (SaveFileDialog Topmost Guard + Win32 Clipboard DIB/PNG)
-        └── PluginUpdateService.cs  (TLS 1.2/1.3 + SHA-256 + Atomic Staging Deployer)
-                                     │
-         ┌───────────────────────────┼───────────────────────────┐
-         │ WebView2 (Chromium Embedded, strict CSP, offline local-first)
-         │                           │                           │
-  [STL / 3MF / OBJ / PLY / GLB]  [SLDPRT / SLDASM]        [STEP / IGES / BREP]
-         │                           │                           │
-         ▼                           ▼                           ▼
-┌─────────────────────┐  ┌─────────────────────────┐  ┌─────────────────────────┐
-│ stlWorker.js &      │  │ solidworksWorker.js     │  │ stepWorker.js           │
-│ meshWorker.js       │  │  ├── DisplayLists       │  │  ├── occt-import-js.wasm│
-│  ├── Zero-Copy      │  │  ├── COMPINSTANCETREE   │  │  ├── B-Rep Face Colors  │
-│  └── Feature Detect │  │  └── PreviewPNG Fallback│  │  └── Crease HLR Edges   │
-└────────┬────────────┘  └────────────┬────────────┘  └────────────┬────────────┘
-         └────────────────────────────┼────────────────────────────┘
-                                      ▼
- ┌─────────────────────────────────────────────────────────────────────────────────┐
- │ Three.js 0.187.0 ESM + esbuild Studio (`Assets/dist/app.bundle.js` + chunks)    │
- │  ├── cadStore.js & modelCache.js (Split-store ModelCache_v8 IndexedDB)          │
- │  ├── rendererCore.js & ssaoPipeline.js (AgX Tone Mapping, Bilateral MSAA SSAO)  │
- │  ├── sectionEngine.js (Capture-phase Dual-Plane Drag + 0x01/0x02 Stencil Caps)  │
- │  ├── explodedView.js (Grounded Lowest-Body Anchor + AABB Collision Separation)  │
- │  ├── measureEngine.js (3D Snaps, Live Rubberband, ΔX/ΔY/ΔZ Triad, Pin Badges)   │
- │  ├── cadAnalysisEngine.js (MeshBVH Collision, Tetrahedron CoM, Draft/Overhang)  │
- │  ├── blueprintSvgEngine.js (BVH HLR Live Studio + 300 DPI PNG / A3 PDF / SVG)   │
- │  └── captureStudioEngine.js & cadInteractionsEngine.js (3-Mode Export, BOM CSV) │
- └─────────────────────────────────────────────────────────────────────────────────┘
-```
+                        Windows Explorer (Spacebar)
+                                 │
+                                 ▼
+                       QuickLook Host Process
+                                 │
+                                 ▼
+    QuickLook.Plugin.SolidCraft (C# .NET Framework 4.8 / WPF)
+    ├── StepMetadataParser.cs   (Header & Validation across 15 extensions)
+    ├── WebViewEnvironmentManager.cs (Persistent Profile + CSP + cad-stream.local)
+    ├── SnapshotExportService.cs (SaveFileDialog Topmost Guard + Win32 Clipboard)
+    └── PluginUpdateService.cs  (TLS 1.2/1.3 + SHA-256 + Atomic Staging Deployer)
+                                 │
+     ┌───────────────────────────┼───────────────────────────┐
+     │ WebView2 (Chromium Embedded, strict CSP, offline local-first)
+     │                           │                           │   
+[STL / 3MF / OBJ / PLY / GLB] [SLDPRT / SLDASM] [STEP / IGES / BREP]
+│ │ │
+▼ ▼ ▼
+┌─────────────────────┐ ┌─────────────────────────┐ ┌─────────────────────────┐
+│ stlWorker.js & │ │ solidworksWorker.js │ │ stepWorker.js │
+│ meshWorker.js │ │ ├── DisplayLists │ │ ├── occt-import-js.wasm│
+│ ├── Zero-Copy │ │ ├── COMPINSTANCETREE │ │ ├── B-Rep Face Colors │
+│ └── Feature Detect │ │ └── PreviewPNG Fallback│ │ └── Crease HLR Edges │
+└────────┬────────────┘ └────────────┬────────────┘ └────────────┬────────────┘
+│ │ │
+│ ┌─────────────────────────┘ │
+│ │ │
+▼ ▼ ▼
+┌─────────────────────────┐
+│ scWorker.js │
+│ ├── fflate (ZIP) │
+│ ├── SCMESH02 parser │
+│ │ (positions + norm) │
+│ ├── Index detection │
+│ │ (future-proof) │
+│ └── thumbnail.png │
+│ fallback │
+└────────────┬────────────┘
+│
+▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Three.js 0.187.0 ESM + esbuild Studio (Assets/dist/app.bundle.js + chunks) │
+│ ├── cadStore.js & modelCache.js (Split-store ModelCache_v8 IndexedDB) │
+│ ├── rendererCore.js & ssaoPipeline.js (AgX Tone Mapping, Bilateral MSAA SSAO) │
+│ ├── sectionEngine.js (Capture-phase Dual-Plane Drag + Stencil Caps) │
+│ ├── explodedView.js (Grounded Anchor + AABB Collision Separation) │
+│ ├── measureEngine.js (3D Snaps, Rubberband, ΔX/ΔY/ΔZ, Pin Badges) │
+│ ├── cadAnalysisEngine.js (MeshBVH Collision, CoM, Draft/Overhang) │
+│ ├── blueprintSvgEngine.js (BVH HLR + 300 DPI PNG / PDF / SVG) │
+│ └── captureStudioEngine.js & cadInteractionsEngine.js (Export, BOM CSV) │
+└─────────────────────────────────────────────────────────────────────────────────┘
 
 ### Build & Test Commands
 ```powershell
 npm ci
-npm run check                        # tsc --noEmit across src/web/
-node scripts/build-web.mjs --prod    # esbuild bundle + lazy chunks + 6 IIFE workers
-npm test                             # 41 Node.js test suites
-dotnet test                          # 525 C# xUnit tests (net48)
-powershell -ExecutionPolicy Bypass -File .\pack-plugin.ps1 -Install -RestartQuickLook
+node scripts/build-web.mjs --prod    # esbuild bundle + lazy chunks + 7 IIFE workers
+dotnet build -c Release              # C# .NET Framework 4.8
+powershell -ExecutionPolicy Bypass -File .\pack-plugin.ps1 -Install -RestartQuickLook   
 ```
+### Security & Verification
+* **100% Offline & Local-First**: All CAD parsing, geometry tessellation, HLR projection, QR generation, and snapshot rendering execute locally. No CAD file bytes or telemetry leave your machine (GitHub API queried only for version update checks).
+* **Strict CSP, Shell Guardrails & Sibling Sandboxing**: `script-src` locked to *'self'* https://step-viewer.local; Windows shell commands allow only validated targets; sibling streaming confined to active directory.
+* **SolidCraft ZIP Validation**: `scWorker.js` validates ZIP magic before decompression; `StepMetadataParser.IsScFile()` confirms `cache/` entries exist before dispatching to the worker.
 
----
+### License & Attribution
+Open-source under the MIT License.
 
-## Security & Verification
+* Original project: [QuickLook.Plugin.](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer)StepViewer by [Mostafa Azimi.](https://github.com/Mostafa214)
+* This fork: QuickLook.Plugin.SolidCraft — adds SolidCraft .sc support.
+* SolidCraft format reference: [tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) (format documented as open; SCBREP05 decoder in `solidcore/crates/solidcore-record/src/native.rs`).
 
-* **100% Offline & Local-First:** All CAD parsing, geometry tessellation, HLR projection, QR generation, and snapshot rendering execute locally. No CAD file bytes or telemetry leave your machine (GitHub API is queried only for version update checks).
-* **Strict CSP, Shell Guardrails & Sibling Sandboxing:** `script-src` is locked to `'self' https://step-viewer.local` without `'unsafe-inline'`; Windows shell commands (`OPEN_SAVED_FOLDER`, `REVEAL_CURRENT_FILE`, `OPEN_IN_DEFAULT_APP`) ignore untrusted JS paths and allow only validated CAD/export targets; sibling `.SLDASM` part streaming is strictly confined to the active assembly directory.
-* **Verified Test Coverage:** **525 C# xUnit tests** (`tests/QuickLook.Plugin.StepViewer.Tests.csproj`) and **41 Node.js ESM/CJS test suites** (`scripts/run-all-node-tests.mjs`), plus automated release packaging CI on `windows-latest`.
-
----
-
-## License & Attribution
-
-Open-source under the [MIT License](LICENSE).  
-Built by **[Mostafa Azimi](https://github.com/Mostafa214)**.
+### Research & Documentation
+* RESEARCH_SOLIDCRAFT_FORMAT.md — Deep technical research on the SolidCraft `.sc` container, SCMESH02, SCBREP05, and implementation architecture.
+* RESEARCH_SOLIDWORKS_FORMAT.md — Deep technical research on SolidWorks `.SLDPRT` / `.SLDASM` native formats.
