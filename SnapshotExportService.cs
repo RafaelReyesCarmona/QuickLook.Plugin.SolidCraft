@@ -373,7 +373,7 @@ namespace QuickLook.Plugin.StepViewer
             if (string.IsNullOrWhiteSpace(localAppData))
                 return null;
 
-            return Path.Combine(localAppData, "QuickLook.Plugin.StepViewer", "export_settings.json");
+            return Path.Combine(localAppData, "QuickLook.Plugin.SolidCraft", "export_settings.json");
         }
 
         internal static string GetLastExportDirectory()

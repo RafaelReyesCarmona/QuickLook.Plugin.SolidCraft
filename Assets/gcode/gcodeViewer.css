@@ -1,0 +1,25 @@
+.gc-root{position:fixed;inset:0;z-index:100000;display:none;background:radial-gradient(circle at 50% 35%,#232a36,#0f1218);color:#e5e7eb;font:12px/1.4 "Segoe UI",system-ui,sans-serif;user-select:none}
+.gc-root.gc-on{display:block}
+[data-theme="light"] .gc-root{background:radial-gradient(circle at 50% 35%,#fff,#d8dee8);color:#111827}
+.gc-root canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.gc-panel{position:absolute;background:rgba(17,20,27,.86);border:1px solid rgba(148,163,184,.25);border-radius:8px;padding:10px}
+[data-theme="light"] .gc-panel{background:rgba(255,255,255,.9)}
+.gc-info{top:10px;left:10px;max-width:250px}
+.gc-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gc-info dl{display:grid;grid-template-columns:auto auto;gap:2px 10px;margin:6px 0 0}
+.gc-info dt{opacity:.65}.gc-info dd{margin:0;text-align:right}
+.gc-side{top:10px;right:56px;width:176px;max-height:calc(100% - 90px);overflow:auto}
+.gc-side select,.gc-root button{font:inherit;color:inherit;background:rgba(148,163,184,.14);border:1px solid rgba(148,163,184,.3);border-radius:5px;padding:4px 8px;cursor:pointer}
+.gc-side select{width:100%}.gc-side option{color:#111}
+.gc-side label{display:flex;align-items:center;gap:6px;margin-top:5px;cursor:pointer}
+.gc-swatch{width:10px;height:10px;border-radius:2px;flex:none}
+.gc-ramp{height:10px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,#2b59ff,#22d3ee,#4ade80,#facc15,#ef4444)}
+.gc-scale{display:flex;justify-content:space-between;opacity:.75}
+.gc-sep{border-top:1px solid rgba(148,163,184,.25);margin-top:8px;padding-top:3px}
+.gc-views{display:flex;gap:4px;margin-top:8px}.gc-views button{flex:1;padding:3px 0}
+.gc-layers{position:absolute;right:10px;top:10px;bottom:70px;width:38px;display:flex;gap:2px;justify-content:center}
+.gc-layers input{writing-mode:vertical-lr;direction:rtl;width:18px;height:100%;margin:0;accent-color:#ea580c}
+.gc-bottom{left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:10px}
+.gc-bottom input{flex:1;accent-color:#ea580c}
+.gc-layerlabel{min-width:170px;text-align:right;font-variant-numeric:tabular-nums}
+.gc-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:30px;font-size:14px}

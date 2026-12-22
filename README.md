@@ -1,12 +1,12 @@
-# QuickLook.Plugin.SolidCraft (v1.0.0)
+# QuickLook.Plugin.SolidCraft (v1.1.0)
 
-> **High-Performance 3D CAD, SolidWorks, SolidCraft & Mesh Inspection Studio directly inside Windows Explorer.**  
-> Built for [QuickLook](https://github.com/QL-Win/QuickLook): select any supported CAD or mesh file (`.step`, `.stp`, `.p21`, `.iges`, `.igs`, `.brep`, `.sldprt`, `.sldasm`, `.sc`, `.stl`, `.3mf`, `.obj`, `.ply`, `.glb`, `.gltf`) and press **Spacebar** for instant local-first inspection.
+> **High-Performance 3D CAD, SolidWorks, SolidCraft, Mesh & G-code Inspection Studio directly inside Windows Explorer.**  
+> Built for [QuickLook](https://github.com/QL-Win/QuickLook): select any supported CAD, mesh or G-code file (`.step`, `.stp`, `.p21`, `.iges`, `.igs`, `.brep`, `.sldprt`, `.sldasm`, `.sc`, `.stl`, `.3mf`, `.obj`, `.ply`, `.glb`, `.gltf`, `.gcode`, `.gco`, `.g`) and press **Spacebar** for instant local-first inspection.
 
-[![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-EA580C.svg?style=flat-square&logo=github)](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/latest)
+[![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-EA580C.svg?style=flat-square&logo=github)](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![QuickLook Plugin](https://img.shields.io/badge/QuickLook-Plugin-2ea44f?style=flat-square&logo=windows)](https://github.com/QL-Win/QuickLook)
-[![Formats: 12 Families (15 Extensions)](https://img.shields.io/badge/Formats-12%20Families%20(15%20Ext)-0EA5E9.svg?style=flat-square)](#-supported-formats-12-families-15-extensions)
+[![Formats: 13 Families (18 Extensions)](https://img.shields.io/badge/Formats-13%20Families%20(18%20Ext)-0EA5E9.svg?style=flat-square)](#supported-formats-13-families-18-extensions)
 [![Core: .NET 4.8 | Three.js 0.187.0 ESM](https://img.shields.io/badge/Core-.NET%204.8%20%7C%20Three.js%200.187.0%20ESM-512BD4.svg?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
 [![Fork](https://img.shields.io/badge/Fork-QuickLook.Plugin.StepViewer-6C5CE7.svg?style=flat-square&logo=github)](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer)
 
@@ -14,6 +14,12 @@
 
 > **Fork of [QuickLook.Plugin.StepViewer](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer) by [Mostafa Azimi](https://github.com/Mostafa214).**  
 > This fork adds native **SolidCraft Design (`.sc`)** file support and is maintained independently at [RafaelReyesCarmona/QuickLook.Plugin.SolidCraft](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft).
+
+---
+
+## What's New in Version 1.1.0
+
+* **G-code Toolpath Viewer:** `.gcode`, `.gco` and `.g` files now open in a dedicated WebGL2 viewer. See [G-code Toolpath Viewer](#g-code-toolpath-viewer).
 
 ---
 
@@ -74,6 +80,27 @@ Export your SolidCraft design to `.stl`, `.step`, `.obj`, or `.glb` from SolidCr
 
 ---
 
+## G-code Toolpath Viewer
+
+G-code files are toolpaths, not meshes, so they have their own viewer in `Assets/gcode/` (plain JavaScript and WebGL2, no extra dependencies or build step). The CAD tools and keyboard shortcuts below do not apply to it.
+
+| Feature | Details |
+|---------|---------|
+| **Layers** | Lowest / highest visible layer sliders |
+| **Playback** | Move-by-move replay of the top visible layer, with nozzle marker |
+| **Color modes** | Feature, speed, volumetric flow, layer height, filament |
+| **Visibility** | Per-feature legend, travel moves, retractions |
+| **Statistics** | Size, print time, filament, weight, layers, tool changes, slicer |
+| **CNC / laser** | Files that never extrude: `G1/G2/G3` are cuts, `G0` rapids; shows cut length and cutting time |
+
+**Mouse:** drag to orbit, right-drag or `Shift`+drag to pan, wheel to zoom, double-click for the isometric view. The panel also has Iso, Top, Front and Side buttons.
+
+**Slicer data:** feature types, layer breaks, line width and height, print time and filament use are read from slicer comments (PrusaSlicer / OrcaSlicer / Bambu Studio / Cura styles). When they are missing the values are estimated: the time ignores acceleration, and the weight assumes PLA.
+
+**Not supported:** binary `.bgcode`, `.gcode.3mf`, and the CNC extensions `.nc`, `.ngc`, `.tap`.
+
+---
+
 ## Architecture & Highlights (Inherited from v4.0.0 - v4.5.1)
 
 ### 1. Three.js 0.187.0 ESM Architecture, AgX + MSAA SSAO & Persistent WebView2
@@ -111,7 +138,7 @@ Export your SolidCraft design to `.stl`, `.step`, `.obj`, or `.glb` from SolidCr
 
 ---
 
-## Supported Formats (12 Families, 15 Extensions)
+## Supported Formats (13 Families, 18 Extensions)
 
 | Format Family | Extensions | Worker / Parser Pipeline | Capabilities |
 | :--- | :--- | :--- | :--- |
@@ -127,6 +154,7 @@ Export your SolidCraft design to `.stl`, `.step`, `.obj`, or `.glb` from SolidCr
 | **Stanford PLY** | `.ply` | `meshWorker.js` | ASCII and Binary Little-Endian vertex/face meshes |
 | **glTF Binary** | `.glb` | `meshWorker.js` | Embedded PBR materials and binary buffers |
 | **glTF JSON** | `.gltf` | `meshWorker.js` | Embedded data URI buffers and PBR materials |
+| **G-code Toolpath** | `.gcode`, `.gco`, `.g` | `gcode/gcodeWorker.js` + `gcode/gcodeViewer.js` | Layer-by-layer toolpath view, FDM and CNC / laser |
 
 ---
 
@@ -160,7 +188,7 @@ Export your SolidCraft design to `.stl`, `.step`, `.obj`, or `.glb` from SolidCr
 1. **[Download QuickLook.Plugin.SolidCraft.qlplugin](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/latest/download/QuickLook.Plugin.SolidCraft.qlplugin)** (and optionally [`QuickLook.Plugin.SolidCraft.qlplugin.sha256`](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/latest/download/QuickLook.Plugin.SolidCraft.qlplugin.sha256) to verify integrity).
 2. Select `QuickLook.Plugin.SolidCraft.qlplugin` in Windows Explorer and press **Spacebar**.
 3. Click **Install**, then restart QuickLook from the system tray icon (**Restart**).
-4. Highlight any supported CAD or mesh file and press **Spacebar**.
+4. Highlight any supported CAD, mesh or G-code file and press **Spacebar**.
 
 ### Method 2: In-App 1-Click Auto-Updater
 When a newer release is published on GitHub:
@@ -178,6 +206,8 @@ When a newer release is published on GitHub:
 ---
 
 ## Architecture & Build from Source
+
+```text
                         Windows Explorer (Spacebar)
                                  │
                                  ▼
@@ -185,7 +215,7 @@ When a newer release is published on GitHub:
                                  │
                                  ▼
     QuickLook.Plugin.SolidCraft (C# .NET Framework 4.8 / WPF)
-    ├── StepMetadataParser.cs   (Header & Validation across 15 extensions)
+    ├── StepMetadataParser.cs   (Header & Validation across 18 extensions)
     ├── WebViewEnvironmentManager.cs (Persistent Profile + CSP + cad-stream.local)
     ├── SnapshotExportService.cs (SaveFileDialog Topmost Guard + Win32 Clipboard)
     └── PluginUpdateService.cs  (TLS 1.2/1.3 + SHA-256 + Atomic Staging Deployer)
@@ -229,6 +259,9 @@ When a newer release is published on GitHub:
 │ ├── blueprintSvgEngine.js (BVH HLR + 300 DPI PNG / PDF / SVG)                   │
 │ └── captureStudioEngine.js & cadInteractionsEngine.js (Export, BOM CSV)         │
 └─────────────────────────────────────────────────────────────────────────────────┘
+```
+
+G-code files skip this pipeline: `main.js` hands them to `Assets/gcode/gcodeViewer.js`, which parses them in `gcodeWorker.js` and draws them with its own WebGL2 renderer.
 
 ### Build & Test Commands
 ```powershell
@@ -238,7 +271,7 @@ dotnet build -c Release              # C# .NET Framework 4.8
 powershell -ExecutionPolicy Bypass -File .\pack-plugin.ps1 -Install -RestartQuickLook   
 ```
 ### Security & Verification
-* **100% Offline & Local-First**: All CAD parsing, geometry tessellation, HLR projection, QR generation, and snapshot rendering execute locally. No CAD file bytes or telemetry leave your machine (GitHub API queried only for version update checks).
+* **100% Offline & Local-First**: All CAD and G-code parsing, geometry tessellation, HLR projection, QR generation, and snapshot rendering execute locally. No CAD file bytes or telemetry leave your machine (GitHub API queried only for version update checks).
 * **Strict CSP, Shell Guardrails & Sibling Sandboxing**: `script-src` locked to *'self'* https://step-viewer.local; Windows shell commands allow only validated targets; sibling streaming confined to active directory.
 * **SolidCraft ZIP Validation**: `scWorker.js` validates ZIP magic before decompression; `StepMetadataParser.IsScFile()` confirms `cache/` entries exist before dispatching to the worker.
 
@@ -246,7 +279,7 @@ powershell -ExecutionPolicy Bypass -File .\pack-plugin.ps1 -Install -RestartQuic
 Open-source under the MIT License.
 
 * Original project: [QuickLook.Plugin.](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer)StepViewer by [Mostafa Azimi.](https://github.com/Mostafa214)
-* This fork: QuickLook.Plugin.SolidCraft — adds SolidCraft .sc support.
+* This fork: QuickLook.Plugin.SolidCraft — adds SolidCraft .sc support and a G-code toolpath viewer.
 * SolidCraft format reference: [tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) (format documented as open; SCBREP05 decoder in `solidcore/crates/solidcore-record/src/native.rs`).
 
 ### Research & Documentation

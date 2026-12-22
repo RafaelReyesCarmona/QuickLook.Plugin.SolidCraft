@@ -2,6 +2,14 @@
 
 All notable changes to **QuickLook.Plugin.StepViewer** are documented in this file.
 
+## [1.1.0] - 2026-12-22
+
+First release of **QuickLook.Plugin.SolidCraft** after 1.0.0. Older entries below belong to the upstream StepViewer versioning.
+
+### Added
+- **G-code toolpath viewer** for `.gcode`, `.gco` and `.g` (`Assets/gcode/`): layer range, layer playback, color by feature / speed / flow / layer height / filament, travel and retractions, size / time / filament statistics, and CNC / laser programs.
+- G-code file validation (`StepMetadataParser.IsGcodeFile`) and a 150 MB large-file guardrail.
+
 ## [4.5.1] - 2026-12-14
 
 ### Zero-Overlap ISO 7200 Sheets, Turntable Video HUD & Capture Studio Alignment

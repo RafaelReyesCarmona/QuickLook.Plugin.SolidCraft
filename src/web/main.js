@@ -288,6 +288,15 @@ export function bootstrapCadStudio() {
   const rendererCore = createRendererCore({
     store: cadStore,
     onLoadUrl: ({ url, fileName, requestId, raw }) => {
+      // G-code toolpaths have their own viewer (Assets/gcode/), outside the CAD mesh pipeline.
+      const gcodeViewer = (/** @type {any} */ (window)).GcodeViewer;
+      if (gcodeViewer?.isGcodeFile(fileName)) {
+        activeLoadId++; // discard any CAD load still in flight
+        terminateAllWorkers();
+        gcodeViewer.load({ url, fileName, requestId, notify: (msg) => rendererCore.notifyHost(msg) });
+        return;
+      }
+      gcodeViewer?.hide();
       loadModelFromUrl(url, fileName, requestId, raw);
     },
     onMultiBodyDrawerOpen: (meshCount) => {

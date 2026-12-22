@@ -73,6 +73,45 @@ namespace QuickLook.Plugin.StepViewer
             return new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
         }
 
+        private static readonly Regex GcodeCommandRegex = new Regex(
+            @"^\s*(N\d+\s*)?([GM]\d{1,4}|T\d{1,2})(?![A-Za-z_])",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// <summary>
+        /// Plain-text check for G-code: no NUL bytes and at least one G/M/T command within the
+        /// first 1 MB (slicer headers with embedded thumbnails can be long).
+        /// </summary>
+        public static bool IsGcodeFile(string path)
+        {
+            if (string.IsNullOrEmpty(path) || !File.Exists(path))
+                return false;
+
+            try
+            {
+                using (var stream = OpenReadStream(path))
+                using (var reader = new StreamReader(stream, Encoding.UTF8))
+                {
+                    var buffer = new char[1024 * 1024];
+                    int read = reader.ReadBlock(buffer, 0, buffer.Length);
+                    var text = new string(buffer, 0, read);
+                    if (text.IndexOf('\0') >= 0)
+                        return false;
+
+                    foreach (string line in text.Split('\n'))
+                    {
+                        if (GcodeCommandRegex.IsMatch(line))
+                            return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                StepViewerControl.Log($"G-code validation failed: {ex.Message}");
+            }
+
+            return false;
+        }
+
         /// <summary>
         /// Instantly verifies if a file conforms to ISO 10303-21 physical format.
         /// Executes in less than 2ms using non-blocking stream access.
@@ -1349,6 +1388,10 @@ namespace QuickLook.Plugin.StepViewer
                     return IsSolidWorksFile(path);
                 case ".sc":
                     return IsScFile(path);   
+                case ".gcode":
+                case ".gco":
+                case ".g":
+                    return IsGcodeFile(path);
                 default:
                     // Unknown or ambiguous extension: sequential magic-byte/header probing
                     return IsStepFile(path) ||
@@ -1401,6 +1444,13 @@ namespace QuickLook.Plugin.StepViewer
                         if (TryPopulateIgesMetadata(path, metadata))
                             return metadata;
                         break;
+
+                    case ".gcode":
+                    case ".gco":
+                    case ".g":
+                        metadata.Schema = "G-code";
+                        metadata.OriginatingSystem = "Toolpath";
+                        return metadata;
 
                     case ".stl":
                         if (TryPopulateStlMetadata(path, metadata))

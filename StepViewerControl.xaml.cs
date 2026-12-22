@@ -762,7 +762,8 @@ namespace QuickLook.Plugin.StepViewer
 
             var fi = new FileInfo(filePath);
             string ext = Path.GetExtension(filePath)?.ToLowerInvariant() ?? string.Empty;
-            bool isMeshFormat = ext == ".stl" || ext == ".3mf" || ext == ".obj" || ext == ".ply" || ext == ".glb" || ext == ".gltf" || ext == ".sldprt" || ext == ".sldasm" || ext == ".sc";
+            bool isMeshFormat = ext == ".stl" || ext == ".3mf" || ext == ".obj" || ext == ".ply" || ext == ".glb" || ext == ".gltf" || ext == ".sldprt" || ext == ".sldasm" || ext == ".sc" ||
+                                ext == ".gcode" || ext == ".gco" || ext == ".g";
             long threshold = isMeshFormat ? StlThresholdBytes : CadThresholdBytes;
 
             if (fi.Length > threshold)
@@ -822,7 +823,11 @@ namespace QuickLook.Plugin.StepViewer
         {
             var meta = preParsedMetadata ?? StepMetadataParser.ExtractMetadata(filePath);
             string ext = Path.GetExtension(filePath)?.ToLowerInvariant() ?? string.Empty;
-            if (ext == ".stl" || ext == ".3mf" || ext == ".obj" || ext == ".ply" || ext == ".glb" || ext == ".gltf" || ext == ".sldprt" || ext == ".sldasm" || ext == ".sc")
+            if (ext == ".gcode" || ext == ".gco" || ext == ".g")
+            {
+                TxtGuardrailNotice.Text = "This G-code file is larger than 150 MB. Rendering millions of toolpath moves may require high memory and take a while.";
+            }
+            else if (ext == ".stl" || ext == ".3mf" || ext == ".obj" || ext == ".ply" || ext == ".glb" || ext == ".gltf" || ext == ".sldprt" || ext == ".sldasm" || ext == ".sc")
             {
                 string meshLabel = ext.TrimStart('.').ToUpperInvariant();
                 TxtGuardrailNotice.Text = $"This {meshLabel} mesh is larger than 150 MB. Parsing and rendering large triangle meshes may require high memory and take several seconds to compute.";

@@ -7,6 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://step-viewer.local; script-src 'self' https://step-viewer.local; style-src 'self' 'unsafe-inline' https://step-viewer.local; connect-src 'self' https://step-viewer.local https://cad-stream.local https://api.github.com; img-src 'self' data: blob: https://step-viewer.local; worker-src 'self' blob:;">
   <title>QuickLook CAD Studio</title>
   <link rel="stylesheet" href="css/viewer.css">
+  <link rel="stylesheet" href="gcode/gcodeViewer.css">
 </head>
 <body>
   <div id="canvas-container" class="viewport-container">
@@ -1901,7 +1902,7 @@
       <svg class="hud-pill-svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0">
         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
       </svg>
-      <span id="hint-version-text" class="hud-pill-text">v1.0.0</span>
+      <span id="hint-version-text" class="hud-pill-text">v1.1.0</span>
     </button>
 
     <button id="btn-toggle-shortcuts" class="hud-pill-btn hud-shortcuts-btn" title="Toggle Keyboard Shortcuts [?]" aria-expanded="true" aria-controls="hints-bar">
@@ -2222,6 +2223,7 @@
   </div>
 
   <!-- QuickLook CAD Studio v4 Single Bundled ES Module Entry -->
+  <script src="gcode/gcodeViewer.js"></script>
   <script type="module" src="dist/app.bundle.js"></script>
 </body>
 </html>
