@@ -556,6 +556,16 @@
     }
   }
 
+  // While the overlay is shown, keep keys away from the CAD shortcuts hidden behind it.
+  // Registered before the app bundle loads, so this capture listener runs first.
+  window.addEventListener('keydown', (ev) => {
+    if (!ui || !ui.root.classList.contains('gc-on')) return;
+    ev.stopImmediatePropagation(); // native slider / select behaviour is unaffected
+    if (ev.key === 'Escape') {
+      window.chrome?.webview?.postMessage({ type: 'REQUEST_CLOSE_PREVIEW', action: 'REQUEST_CLOSE_PREVIEW' });
+    }
+  }, true);
+
   // The CAD router handles RESET_SCENE for its own scene; this overlay mirrors it.
   window.chrome?.webview?.addEventListener('message', (ev) => {
     let msg = ev.data;

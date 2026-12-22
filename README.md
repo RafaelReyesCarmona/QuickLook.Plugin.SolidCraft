@@ -1,9 +1,9 @@
-# QuickLook.Plugin.SolidCraft (v1.1.0)
+# QuickLook.Plugin.SolidCraft (v1.1.1)
 
 > **High-Performance 3D CAD, SolidWorks, SolidCraft, Mesh & G-code Inspection Studio directly inside Windows Explorer.**  
 > Built for [QuickLook](https://github.com/QL-Win/QuickLook): select any supported CAD, mesh or G-code file (`.step`, `.stp`, `.p21`, `.iges`, `.igs`, `.brep`, `.sldprt`, `.sldasm`, `.sc`, `.stl`, `.3mf`, `.obj`, `.ply`, `.glb`, `.gltf`, `.gcode`, `.gco`, `.g`) and press **Spacebar** for instant local-first inspection.
 
-[![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-EA580C.svg?style=flat-square&logo=github)](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/latest)
+[![Version: 1.1.1](https://img.shields.io/badge/Version-1.1.1-EA580C.svg?style=flat-square&logo=github)](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![QuickLook Plugin](https://img.shields.io/badge/QuickLook-Plugin-2ea44f?style=flat-square&logo=windows)](https://github.com/QL-Win/QuickLook)
 [![Formats: 13 Families (18 Extensions)](https://img.shields.io/badge/Formats-13%20Families%20(18%20Ext)-0EA5E9.svg?style=flat-square)](#supported-formats-13-families-18-extensions)
@@ -14,6 +14,15 @@
 
 > **Fork of [QuickLook.Plugin.StepViewer](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer) by [Mostafa Azimi](https://github.com/Mostafa214).**  
 > This fork adds native **SolidCraft Design (`.sc`)** file support and is maintained independently at [RafaelReyesCarmona/QuickLook.Plugin.SolidCraft](https://github.com/RafaelReyesCarmona/QuickLook.Plugin.SolidCraft).
+
+---
+
+## What's New in Version 1.1.1
+
+* **SolidCraft `.sc` in interactive 3D:** every body with its name and colour. See [SolidCraft Design Support](#solidcraft-design-sc-support).
+* **Auto-updater fixes:** errors are shown with their cause and logged to `%TEMP%\QuickLook_SolidCraft_update.log`.
+
+> If the update button in 1.0.0 or 1.1.0 does nothing, install 1.1.1 once by hand (see [Installation](#installation)).
 
 ---
 
@@ -36,47 +45,20 @@
 
 ## SolidCraft Design (`.sc`) Support
 
-### Overview
+[SolidCraft](https://github.com/tangency-labs/solidcraft) is an open-source parametric CAD. A `.sc` file is a ZIP archive, and the plugin shows its saved display mesh in full interactive 3D, with all the CAD tools (measure, section, exploded view, model tree).
 
-SolidCraft is an open-source parametric CAD application by [Tangency Labs](https://github.com/tangency-labs/solidcraft). Its native `.sc` format is a **deflate ZIP archive** containing multiple representations of 3D geometry at different fidelity levels.
+| Entry | Content | Used |
+|-------|---------|------|
+| `cache/preview.json` | `solidcraft-preview/1` or `/2`: body names, colours, slices | Yes |
+| `cache/preview.bin` | One slice per body: `SCMESH01`, `SCMESH02` or `SCCOPY01` (placed copy) | Yes |
+| `cache/thumbnail.png` | Rendered picture | Fallback |
+| `cache/bodies.bin` | Exact B-Rep (needs the SolidCraft kernel) | No |
+| `document.json` | Parametric history | No |
 
-### Container Structure
-
-| Entry | Format Tag | Content |
-|-------|-----------|---------|
-| `container.json` | `solidcraft-container/1` | Container version marker |
-| `document.json` | `solidcraft/N` | Parametric feature history (NOT geometry) |
-| `cache/model.json` | `solidcraft-model-cache/10` | Body index, byte slices into `bodies.bin`, SHA-256 hashes |
-| `cache/bodies.bin` | `SCBREP05` | Exact B-Rep (analytic + NURBS surfaces) — **not parseable** without the `solidcore` kernel |
-| `cache/preview.json` | `solidcraft-preview/2` | Preview mesh metadata (names, offsets, lengths) |
-| `cache/preview.bin` | `SCMESH02` | Display mesh: positions (f64) + normals (f64). **No triangle indices in current format.** |
-| `cache/thumbnail.png` | PNG | Rendered isometric preview (240×180 or 512×384) |
-
-### Current Implementation (Tier 1: Thumbnail Preview)
-
-Since `SCMESH02` does **not** serialize triangle indices (only positions and normals), interactive 3D rendering is not yet possible. The plugin displays the embedded `thumbnail.png` as a static 2D preview with an informative badge.
-
-**How it works:**
-1. `scWorker.js` validates ZIP magic (`PK\x03\x04`)
-2. Decompresses with `fflate`
-3. Attempts `cache/preview.bin` → `parseSCMESH()`:
-   - Parses SCMESH02 header (magic, vertex_count, triangle_count, index_count)
-   - Parses positions (f64 → Float32Array)
-   - Parses normals (f64 → Float32Array)
-   - Searches for u32 indices after normals
-   - **If indices found** → returns renderable 3D mesh (future-proof)
-   - **If no indices** (current SCMESH02) → returns `null` → fallback
-4. Falls back to `cache/thumbnail.png` → data URL → displayed in the preview viewport
-
-### Future (Tier 2: Interactive 3D)
-
-The parser is **already prepared** for when SolidCraft adds triangle indices to the preview format (SCMESH03 or SCMESH02+indices). No code changes will be needed — the parser validates the first 9 u32 values after normals and automatically renders if they are valid vertex indices.
-
-**Upstream request:** [File an issue at tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) requesting u32 triangle indices in `preview.bin`.
-
-### For Interactive 3D (Workaround)
-
-Export your SolidCraft design to `.stl`, `.step`, `.obj`, or `.glb` from SolidCraft (`File → Export`) and open that file with the plugin for full interactive 3D inspection.
+**Limits, set by SolidCraft itself:**
+- The mesh is saved by *Save* and *Save As* in the SolidCraft window. Scripted saves may omit it.
+- SolidCraft leaves it out above 100,000 triangles, 8 MiB or 1,024 bodies, and while a feature has errors. Those files show the thumbnail.
+- It is a display mesh: measurements are approximate on curved surfaces.
 
 ---
 
@@ -147,7 +129,7 @@ G-code files are toolpaths, not meshes, so they have their own viewer in `Assets
 | **OpenCASCADE B-Rep** | `.brep` | `stepWorker.js` + `occt-import-js.wasm` | Native `DBRep_DrawableShape` / `CASCADE Topology` shapes |
 | **SolidWorks Part** | `.sldprt` | `solidworksWorker.js` | `DisplayLists` tessellation, per-face `COLORREF` colors, `PreviewPNG` fallback |
 | **SolidWorks Assembly** | `.sldasm` | `solidworksWorker.js` + `cad-sibling` | `COMPINSTANCETREE` transforms, virtual & sibling `.SLDPRT` resolution |
-| **SolidCraft Design** | `.sc` | `scWorker.js` + `fflate` | ZIP container, SCMESH02 preview (positions + normals), `thumbnail.png` fallback. 3D rendering ready for future index support. |
+| **SolidCraft Design** | `.sc` | `scWorker.js` + `fflate` | Interactive 3D from the saved display mesh, per-body colours, `thumbnail.png` fallback |
 | **STL** | `.stl` | `stlWorker.js` + `stlLoader.js` | Binary, padded binary, ASCII, VisCAM/Materialise color |
 | **3D Manufacturing Format** | `.3mf` | `meshWorker.js` + `fflate` | Compressed OPC package mesh & multi-part colors |
 | **Wavefront OBJ** | `.obj` (+ `.mtl`) | `meshWorker.js` | Polygon meshes, groups, sibling material colors |
@@ -203,6 +185,46 @@ When a newer release is published on GitHub:
    * **Microsoft Store:** `%LOCALAPPDATA%\Packages\21090PaddyXu.QuickLook_egxr34yet59cg\LocalCache\Roaming\pooi.moe\QuickLook\QuickLook.Plugin\QuickLook.Plugin.SolidCraft\`
 3. Restart QuickLook.
 
+### Build from source and install
+1. Clone repository: `git clone http:\\`
+2. Enter directory:
+```powershell
+cd ......
+node scripts/build-web.mjs 
+powershell -ExecutionPolicy Bypass -File .\pack-plugin.ps1 -Install -RestartQuickLook
+```
+
+## Fix Windows Blocks
+
+To unlock the QuickLook.Plugin.SolidCraft.dll file, you must remove the Windows security lock from the file properties or using PowerShell.
+
+When you download an add-on from the Internet (such as from GitHub), Windows adds a Mark of the Web that prevents QuickLook from loading it.
+
+
+### Option 1: From File Properties (Easier)
+
+1. Go to the folder where you saved the plugin (usually `%AppData%\pooi.moe\QuickLook\QuickLook.Plugin\QuickLook.Plugin.SolidCraft` or the *QuickLook.Plugin* folder in your installation).
+2. Right-click on the `QuickLook.Plugin.SolidCraft.dll` file and select *Properties*.
+3. On the General tab, look at the bottom right (in the Security section).
+4. Check the Unlock box and click Apply and then OK.
+5. Restart QuickLook completely (close it from the system tray icon next to the watch and open it again).
+
+
+### Option 2: Unlock the entire folder with PowerShell (If multiple files are locked)
+
+If the plugin includes more .dll files and you want to unlock them all at once:
+1. Open the plugin folder in File Explorer.
+2. Click the address bar (where the folder path appears), type powershell, and press Enter.
+3. In the blue window that opens, paste the following command and press Enter: (Use the code with caution.)
+```powershell
+Get-ChildItem -Recurse | Unblock-File
+```
+
+4. Restart QuickLook to recognize the plugin.
+
+>[!NOTE]
+If the "Unlock" box does not appear in the properties, the file may be being blocked by Windows Defender or your antivirus; In that case, you will need to add the QuickLook folder to the security exclusions.
+
 ---
 
 ## Architecture & Build from Source
@@ -239,10 +261,10 @@ When a newer release is published on GitHub:
 ┌─────────────────────────┐
 │ scWorker.js             │
 │ ├── fflate (ZIP)        │
-│ ├── SCMESH02 parser     │
-│ │ (positions + norm)    │
-│ ├── Index detection     │
-│ │ (future-proof)        │
+│ ├── scMeshParser.js     │
+│ │ SCMESH01/02, SCCOPY01 │
+│ │ bodies + colours      │
+│ │                       │
 │ └── thumbnail.png       │
 │ fallback                │
 └────────────┬────────────┘

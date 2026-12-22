@@ -215,7 +215,7 @@ export function bootstrapCadStudio() {
   function showSolidWorksPreviewFallback(dataUrl, fileName) {
     const badge = document.getElementById('sw-preview-badge-text');
     if (badge) badge.textContent = activeFormat === 'SC'
-      ? 'SolidCraft Preview (No cached preview.bin)'
+      ? 'SolidCraft Preview (No saved 3D mesh)'
       : 'Preview Thumbnail (No cached 3D mesh)';   
     if (typeof document === 'undefined') return;
     const wrap = document.getElementById('sw-preview-fallback');
@@ -298,6 +298,9 @@ export function bootstrapCadStudio() {
       }
       gcodeViewer?.hide();
       loadModelFromUrl(url, fileName, requestId, raw);
+    },
+    onReset: () => {
+      activeLoadId++; // late worker results for the previous file are ignored
     },
     onMultiBodyDrawerOpen: (meshCount) => {
       if (workbenchUi && typeof workbenchUi.applyDefaultDrawerForModel === 'function') {

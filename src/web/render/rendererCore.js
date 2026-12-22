@@ -205,6 +205,7 @@ export function buildIntactCachePayload(data, activeFormat, fileName) {
     meshCount: data.meshCount || meshes.length,
     bufferSize: data.bufferSize || 0,
     assemblyTree: data.assemblyTree || null,
+    upAxisHint: data.upAxisHint,
     meshes
   };
 }
@@ -220,6 +221,7 @@ export function buildIntactCachePayload(data, activeFormat, fileName) {
  *   webview?: { postMessage: (msg: any) => void, addEventListener: (ev: string, fn: Function) => void, removeEventListener?: (ev: string, fn: Function) => void } | null,
  *   onLoadUrl?: (payload: { url: string, fileName: string, requestId: string | null, raw: any }) => void,
  *   onMultiBodyDrawerOpen?: (meshCount: number) => number | void,
+ *   onReset?: () => void,
  *   onAppVersion?: (version: string) => void,
  *   onFileSaved?: (payload: { fileName: string, format: string, requestId: string | null, raw: any }) => void
  * }} [options]
@@ -870,6 +872,7 @@ export function createRendererCore(options = {}) {
 
     if (cmd === 'RESET_SCENE' || cmd === 'CANCEL' || cmd === 'DISPOSE') {
       activeRequestId = null;
+      options.onReset?.(); // drop any load still in flight
       clearModel();
       store.resetForNewModel();
       requestRender(2);

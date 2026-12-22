@@ -1,5 +1,10 @@
       # Deep Technical Research: SolidCraft Native Format (`.sc`)
 
+> **Correction (v1.1.0):** `preview.bin` does contain triangle indices. The header counts are
+> scalar values: `coordinateCount`, `indexCount` and (SCMESH02 only) `normalCount`, followed by
+> f64 coordinates, u32 indices and f64 corner normals. Statements below that say otherwise are
+> wrong. See `src/web/loaders/scMeshParser.js`.
+
 > **Purpose:** Reference dossier for adding native SolidCraft Design (`.sc`) support to `QuickLook.Plugin.SolidCraft` (fork of `QuickLook.Plugin.StepViewer`) without requiring a local SolidCraft installation or the proprietary `solidcore` kernel.
 > **Host License:** MIT — therefore only clean-room implementations and **MIT / Apache-2.0 / MPL-2.0** compatible libraries/specs may be used.
 > **SolidCraft License:** The format is documented as open and part of the `solidcraft` package from Tangency Labs. The SCBREP05 layout is read from the published source (`solidcore/crates/solidcore-record/src/native.rs`).

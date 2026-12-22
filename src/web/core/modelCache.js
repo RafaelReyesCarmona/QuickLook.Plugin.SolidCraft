@@ -40,6 +40,7 @@ const PRESERVED_TOP_LEVEL_KEYS = [
   'isMultiBody',
   'elapsedMs',
   'bufferSize',
+  'upAxisHint',
   'wasmSource',
   'siblingManifest',
   'swMetadata',
@@ -121,6 +122,27 @@ export function computeHeadMidTailCrc32(buffer) {
 }
 
 /**
+ * FNV-1a style hash over the whole buffer, 32 bits at a time (tens of ms for 150 MB).
+ * Sampling alone misses edits that keep the size, e.g. moved vertices in a binary STL,
+ * and the cache would keep showing the old model.
+ * @param {Uint8Array} bytes
+ */
+function hashFullContent(bytes) {
+  let h = 0x811C9DC5;
+  let i = 0;
+  if (bytes.byteOffset % 4 === 0) {
+    const words = new Uint32Array(bytes.buffer, bytes.byteOffset, bytes.byteLength >>> 2);
+    for (let w = 0; w < words.length; w++) {
+      h = Math.imul(h ^ words[w], 0x01000193);
+      h ^= h >>> 15; // let high bits of a word reach the low bits of the hash
+    }
+    i = words.length * 4;
+  }
+  for (; i < bytes.length; i++) h = Math.imul(h ^ bytes[i], 0x01000193);
+  return ('00000000' + (h >>> 0).toString(16)).slice(-8);
+}
+
+/**
  * Normalize a sibling manifest (for `.SLDASM` -> `.SLDPRT` dependencies) into a deterministic fingerprint.
  * Accepts an array of `{ name, size?, byteLength?, hash?, crc32?, buffer? }`, a Map, or a plain Record.
  * @param {any} siblings
@@ -197,7 +219,7 @@ export function computeSiblingFingerprint(siblings) {
 export function computeCacheKey(fileName, buffer, siblings) {
   const bytes = toUint8View(buffer);
   const cleanName = (typeof fileName === 'string' && fileName.trim()) ? fileName.trim() : 'model';
-  const crcHex = computeHeadMidTailCrc32(bytes);
+  const crcHex = computeHeadMidTailCrc32(bytes) + hashFullContent(bytes);
   const sibHash = computeSiblingFingerprint(siblings);
   if (sibHash) {
     return `${cleanName}_${bytes.byteLength}_${crcHex}_sib${sibHash}_${CACHE_KEY_VERSION}`;

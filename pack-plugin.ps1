@@ -113,7 +113,8 @@ $requiredAssets = @(
     "dist\workers\solidworksWorker.js",
     "dist\workers\meshWorker.js",
     "dist\workers\blueprintWorker.js",
-    "dist\workers\exportWorker.js"
+    "dist\workers\exportWorker.js",
+    "dist\workers\scWorker.js"
 )
 
 $assetsPath = Join-Path $binDir "Assets"

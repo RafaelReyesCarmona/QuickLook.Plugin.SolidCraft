@@ -302,7 +302,9 @@ namespace QuickLook.Plugin.StepViewer
                 _attachedCoreWebView2 = core;
 
                 WebViewEnvironmentManager.ConfigureWebView(core);
+#if DEBUG
                 core.Settings.AreDevToolsEnabled = true;
+#endif
                 _assetsDir = WebViewEnvironmentManager.LocateAssetsDirectory();
 
                 core.WebResourceRequested += CoreWebView2_WebResourceRequested;
@@ -650,22 +652,40 @@ namespace QuickLook.Plugin.StepViewer
                         break;
 
                     case StartUpdateDownloadMessage updateMsg:
-                        _ = PluginUpdateService.Instance.ExecuteAutoUpdateDownloadAsync(
-                            updateMsg.DownloadUrl,
-                            updateMsg.Version,
-                            () => WebViewControl?.CoreWebView2,
-                            () => _isDisposed,
-                            action => Dispatcher.BeginInvoke(action),
-                            updateMsg.RequestId,
-                            _disposeCts.Token);
+                        try
+                        {
+                            _ = PluginUpdateService.Instance.ExecuteAutoUpdateDownloadAsync(
+                                updateMsg.DownloadUrl,
+                                updateMsg.Version,
+                                () => WebViewControl?.CoreWebView2,
+                                () => _isDisposed,
+                                action => Dispatcher.BeginInvoke(action),
+                                updateMsg.RequestId,
+                                _disposeCts.Token);
+                        }
+                        catch (Exception ex)
+                        {
+                            // Without a reply the button would stay at "Downloading 0%" forever.
+                            PluginUpdateService.UpdateLog($"AutoUpdate could not start: {ex}");
+                            IpcMessenger.TryPost(WebViewControl?.CoreWebView2, UpdateErrorMessage.Create(ex.GetBaseException().Message, updateMsg.RequestId));
+                        }
                         break;
 
                     case ApplyUpdateRestartMessage restartMsg:
-                        PluginUpdateService.Instance.ApplyUpdateAndRestart(
-                            () => WebViewControl?.CoreWebView2,
-                            () => _isDisposed,
-                            action => Dispatcher.BeginInvoke(action),
-                            restartMsg.RequestId);
+                        try
+                        {
+                            PluginUpdateService.Instance.ApplyUpdateAndRestart(
+                                () => WebViewControl?.CoreWebView2,
+                                () => _isDisposed,
+                                action => Dispatcher.BeginInvoke(action),
+                                restartMsg.RequestId);
+                        }
+                        catch (Exception ex)
+                        {
+                            // Without a reply the button would stay at "Restarting..." forever.
+                            PluginUpdateService.UpdateLog($"AutoUpdate could not start: {ex}");
+                            IpcMessenger.TryPost(WebViewControl?.CoreWebView2, UpdateErrorMessage.Create(ex.GetBaseException().Message, restartMsg.RequestId));
+                        }
                         break;
                 }
             }

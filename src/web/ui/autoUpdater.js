@@ -106,6 +106,20 @@ export function createAutoUpdater(deps = {}) {
   let updateState = 'idle';
   let highlightsVisible = false;
 
+  /** @type {ReturnType<typeof setTimeout> | null} */
+  let watchdog = null;
+
+  /** Reports an error if the host stays silent. @param {number} ms @param {string} message */
+  function armWatchdog(ms, message) {
+    disarmWatchdog();
+    watchdog = setTimeout(() => onUpdateError(message), ms);
+  }
+
+  function disarmWatchdog() {
+    if (watchdog) clearTimeout(watchdog);
+    watchdog = null;
+  }
+
   /** @param {string} msg */
   function toast(msg) {
     if (typeof deps.showToast === 'function') {
@@ -247,6 +261,7 @@ export function createAutoUpdater(deps = {}) {
     if (pFill) pFill.style.width = '0%';
     if (btnText) btnText.textContent = 'Downloading 0%';
 
+    armWatchdog(60000, 'No response from the plugin while downloading.');
     postHost({
       type: 'START_UPDATE_DOWNLOAD',
       action: 'START_UPDATE_DOWNLOAD',
@@ -272,6 +287,7 @@ export function createAutoUpdater(deps = {}) {
         '<span class="spinner" style="display:inline-block;width:11px;height:11px;margin-inline-end:5px;"></span> Restarting...';
     }
 
+    armWatchdog(45000, 'QuickLook did not restart. See QuickLook_SolidCraft_install.log in %TEMP%.');
     postHost({
       type: 'APPLY_UPDATE_AND_RESTART',
       action: 'APPLY_UPDATE_AND_RESTART'
@@ -338,6 +354,7 @@ export function createAutoUpdater(deps = {}) {
 
   /** @param {number} percent @param {number} [receivedBytes] @param {number} [totalBytes] */
   function onUpdateDownloadProgress(percent, receivedBytes, totalBytes) {
+    armWatchdog(60000, 'The download stopped responding.');
     if (typeof document === 'undefined') return;
     const pFill = document.getElementById('btn-update-progress-fill');
     const btnText = document.getElementById('btn-update-text');
@@ -355,6 +372,7 @@ export function createAutoUpdater(deps = {}) {
   }
 
   function onUpdateDownloadCompleted() {
+    disarmWatchdog();
     updateState = 'completed';
     if (typeof document === 'undefined') return;
     const btn = document.getElementById('btn-update-action');
@@ -378,6 +396,7 @@ export function createAutoUpdater(deps = {}) {
 
   /** @param {string} [errorMsg] */
   function onUpdateError(errorMsg) {
+    disarmWatchdog();
     updateState = 'available';
     if (typeof document !== 'undefined') {
       const btn = document.getElementById('btn-update-action');
@@ -389,6 +408,11 @@ export function createAutoUpdater(deps = {}) {
       }
       if (pFill) pFill.style.width = '0%';
       if (btnText) btnText.textContent = 'Retry Update';
+      const details = document.getElementById('update-highlights-text');
+      const drawer = document.getElementById('update-highlights-drawer');
+      if (details) details.textContent = `Update failed: ${errorMsg || 'Unknown error'}`;
+      if (drawer) drawer.style.display = 'flex';
+      highlightsVisible = true;
     }
     toast('Update failed: ' + (errorMsg || 'Unknown error'));
   }

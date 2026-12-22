@@ -91,17 +91,28 @@ namespace QuickLook.Plugin.StepViewer
                 using (var stream = OpenReadStream(path))
                 using (var reader = new StreamReader(stream, Encoding.UTF8))
                 {
-                    var buffer = new char[1024 * 1024];
-                    int read = reader.ReadBlock(buffer, 0, buffer.Length);
-                    var text = new string(buffer, 0, read);
-                    if (text.IndexOf('\0') >= 0)
-                        return false;
-
-                    foreach (string line in text.Split('\n'))
+                    // Line by line, stopping at the first command: CanHandle runs on every preview.
+                    const int maxChars = 1024 * 1024;
+                    var line = new StringBuilder(256);
+                    int scanned = 0;
+                    int next;
+                    while (scanned++ < maxChars && (next = reader.Read()) >= 0)
                     {
-                        if (GcodeCommandRegex.IsMatch(line))
+                        if (next == '\0')
+                            return false;
+
+                        if (next != '\n')
+                        {
+                            line.Append((char)next);
+                            continue;
+                        }
+
+                        if (GcodeCommandRegex.IsMatch(line.ToString()))
                             return true;
+                        line.Clear();
                     }
+
+                    return GcodeCommandRegex.IsMatch(line.ToString());
                 }
             }
             catch (Exception ex)
@@ -515,7 +526,9 @@ namespace QuickLook.Plugin.StepViewer
                         foreach (var entry in archive.Entries)
                         {
                             string normalized = entry.FullName.Replace('\\', '/').TrimStart('/');
-                            if (normalized.StartsWith("cache/", StringComparison.OrdinalIgnoreCase) ||
+                            // container.json alone: a design saved without caches; the viewer explains it.
+                            if (normalized.Equals("container.json", StringComparison.OrdinalIgnoreCase) ||
+                                normalized.StartsWith("cache/", StringComparison.OrdinalIgnoreCase) ||
                                 normalized.StartsWith("models/", StringComparison.OrdinalIgnoreCase) ||
                                 normalized.EndsWith(".scmanifest", StringComparison.OrdinalIgnoreCase))
                             {

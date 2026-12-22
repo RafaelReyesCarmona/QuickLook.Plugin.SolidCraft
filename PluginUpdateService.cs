@@ -83,15 +83,32 @@ namespace QuickLook.Plugin.StepViewer
             }
         }
 
+        /// <summary>Update log, written in release builds too: %TEMP%\QuickLook_SolidCraft_update.log.</summary>
+        internal static void UpdateLog(string message)
+        {
+            StepViewerControl.Log(message);
+            try
+            {
+                string path = Path.Combine(Path.GetTempPath(), "QuickLook_SolidCraft_update.log");
+                File.AppendAllText(path, $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {message}{Environment.NewLine}");
+            }
+            catch (Exception ex)
+            {
+                StepViewerControl.Log($"Update log write failed: {ex.Message}");
+            }
+        }
+
         /// <summary>
-        /// Creates a per-handler TLS 1.2 + TLS 1.3 HttpClientHandler without mutating process-wide ServicePointManager.
+        /// Creates a per-handler HttpClientHandler without mutating process-wide ServicePointManager.
+        /// The TLS version is left to the operating system: forcing TLS 1.3 on .NET Framework can
+        /// break the handshake on Windows versions that lack it.
         /// Redirects are followed manually so every hop is validated against the host allowlist.
         /// </summary>
         internal static HttpClientHandler CreateHardenedHttpHandler()
         {
             return new HttpClientHandler
             {
-                SslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13,
+                SslProtocols = SslProtocols.None, // system default
                 AllowAutoRedirect = false
             };
         }
@@ -221,7 +238,7 @@ namespace QuickLook.Plugin.StepViewer
                 string pluginDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
                 string hostExePath = CaptureCurrentHostExecutablePath();
 
-                StepViewerControl.Log($"AutoUpdate: Starting download from {validatedUri} to {downloadPath}");
+                UpdateLog($"AutoUpdate: Starting download from {validatedUri} to {downloadPath}");
 
                 await DownloadFileWithProgressAsync(
                     validatedUri,
@@ -274,7 +291,7 @@ namespace QuickLook.Plugin.StepViewer
                     _preparedUpdaterScriptPath = scriptPath;
                 }
 
-                StepViewerControl.Log($"AutoUpdate: Package downloaded, verified, and staged at {downloadPath}");
+                UpdateLog($"AutoUpdate: Package downloaded, verified, and staged at {downloadPath}");
 
                 PostUpdateMessageGuarded(
                     getWebView,
@@ -289,7 +306,7 @@ namespace QuickLook.Plugin.StepViewer
             }
             catch (Exception ex)
             {
-                StepViewerControl.Log($"AutoUpdate Download Error: {ex}");
+                UpdateLog($"AutoUpdate Download Error: {ex}");
                 CleanupTempFiles(downloadPath, scriptPath);
 
                 lock (_stateLock)
@@ -298,8 +315,20 @@ namespace QuickLook.Plugin.StepViewer
                     _preparedUpdaterScriptPath = null;
                 }
 
-                NotifyUpdateError(getWebView, isDisposed, dispatchAction, ex.Message, requestId);
+                NotifyUpdateError(getWebView, isDisposed, dispatchAction, DescribeError(ex), requestId);
             }
+        }
+
+        /// <summary>Joins the messages of an exception chain (network errors hide the cause inside).</summary>
+        internal static string DescribeError(Exception ex)
+        {
+            var sb = new StringBuilder();
+            for (var e = ex; e != null; e = e.InnerException)
+            {
+                if (sb.Length > 0) sb.Append(" -> ");
+                sb.Append(e.Message);
+            }
+            return sb.ToString();
         }
 
         /// <summary>
@@ -443,7 +472,7 @@ namespace QuickLook.Plugin.StepViewer
                     return;
                 }
 
-                StepViewerControl.Log($"AutoUpdate: Launching detached updater script {scriptPath}");
+                UpdateLog($"AutoUpdate: Launching detached updater script {scriptPath}");
 
                 var psi = new ProcessStartInfo
                 {
@@ -458,7 +487,7 @@ namespace QuickLook.Plugin.StepViewer
             }
             catch (Exception ex)
             {
-                StepViewerControl.Log($"AutoUpdate Restart Error: {ex}");
+                UpdateLog($"AutoUpdate Restart Error: {ex}");
                 NotifyUpdateError(getWebView, isDisposed, dispatchAction, ex.Message, requestId);
             }
         }
@@ -583,6 +612,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+try { Start-Transcript -Path (Join-Path $env:TEMP 'QuickLook_SolidCraft_install.log') -Append | Out-Null } catch { }
 $maxEntries = __MAX_ENTRIES__
 $maxUncompressedBytes = [long]__MAX_UNCOMPRESSED_BYTES__
 
@@ -604,7 +634,7 @@ if ($qlProcs.Count -gt 0) {
 }
 
 # 2b. Wait for child msedgewebview2.exe processes that belong to the QuickLook/plugin WebView2 profile
-$profileMarkers = @('WebView2_Profiles', 'QuickLook_SolidCraft_WebView2')
+$profileMarkers = @('WebView2_Profile', 'QuickLook_SolidCraft_WebView2')
 $webViewIds = @(Get-CimInstance -ClassName Win32_Process -Filter ""Name = 'msedgewebview2.exe'"" | Where-Object {
     $cmd = $_.CommandLine
     $cmd -and (@($profileMarkers | Where-Object { $cmd.IndexOf($_, [StringComparison]::OrdinalIgnoreCase) -ge 0 }).Count -gt 0)

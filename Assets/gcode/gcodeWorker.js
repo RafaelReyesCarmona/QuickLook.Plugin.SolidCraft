@@ -102,10 +102,15 @@ function createParser(cnc) {
   }
 
   function addSegment(x0, y0, z0, x1, y1, z1, w, h, speed, flow, type) {
+    // Element by element: this runs millions of times and must not allocate.
     pos.reserve(6);
-    pos.a.set([x0, y0, z0, x1, y1, z1], pos.n); pos.n += 6;
+    const p = pos.a, i = pos.n;
+    p[i] = x0; p[i + 1] = y0; p[i + 2] = z0; p[i + 3] = x1; p[i + 4] = y1; p[i + 5] = z1;
+    pos.n = i + 6;
     dim.reserve(4);
-    dim.a.set([w, h, speed, flow], dim.n); dim.n += 4;
+    const d = dim.a, j = dim.n;
+    d[j] = w; d[j + 1] = h; d[j + 2] = speed; d[j + 3] = flow;
+    dim.n = j + 4;
     kind.reserve(2);
     kind.a[kind.n++] = type; kind.a[kind.n++] = tool;
   }

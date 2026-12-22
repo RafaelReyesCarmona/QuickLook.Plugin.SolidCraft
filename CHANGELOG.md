@@ -2,6 +2,21 @@
 
 All notable changes to **QuickLook.Plugin.StepViewer** are documented in this file.
 
+## [1.1.1] - 2026-12-22
+
+### Added
+- **Interactive 3D for SolidCraft `.sc` files**: every body with its name and colour, read from the saved display mesh (`SCMESH01`, `SCMESH02`, `SCCOPY01`).
+- Update log in `%TEMP%\QuickLook_SolidCraft_update.log` and install log in `%TEMP%\QuickLook_SolidCraft_install.log`.
+
+### Fixed
+- Auto-updater: the TLS version is no longer forced; errors are reported on screen with their cause instead of leaving the button waiting.
+- Auto-updater: the installer now waits for the right WebView2 profile processes.
+- `.sc` meshes were never shown: `preview.bin` was misread (counts are numbers, not vertices; indices precede normals) and Z is the up axis.
+- The model cache could show a stale model after an edit that kept the file size.
+- A load still running could be drawn after the scene had been reset.
+- DevTools were enabled in release builds.
+- Fallback asset paths still pointed to `QuickLook.Plugin.StepViewer`.
+
 ## [1.1.0] - 2026-12-22
 
 First release of **QuickLook.Plugin.SolidCraft** after 1.0.0. Older entries below belong to the upstream StepViewer versioning.
