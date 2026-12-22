@@ -329,7 +329,7 @@ export function createAutoUpdater(deps = {}) {
         showUpdateWidget(release);
         if (force) toast(`New version ${release.tag_name} is available!`);
       } else if (force) {
-        toast(`StepViewer is up to date (${currentVersion}).`);
+        toast(`Plugin is up to date (${currentVersion}).`);
       }
     } catch (_) {
       if (force) toast('Error checking for updates.');
