@@ -7,7 +7,6 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Reflection;
 using System.Security;
-using System.Security.Authentication;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -99,29 +98,17 @@ namespace QuickLook.Plugin.StepViewer
         }
 
         /// <summary>
-        /// Creates a per-handler HttpClientHandler without mutating process-wide ServicePointManager.
-        /// The TLS version is left to the operating system: forcing TLS 1.3 on .NET Framework can
-        /// break the handshake on Windows versions that lack it.
+        /// Creates a per-handler HttpClientHandler.
+        /// SslProtocols is never assigned: on some .NET Framework hosts the setter throws
+        /// PlatformNotSupportedException, so the TLS version is left to the runtime.
         /// Redirects are followed manually so every hop is validated against the host allowlist.
         /// </summary>
         internal static HttpClientHandler CreateHardenedHttpHandler()
         {
             return new HttpClientHandler
             {
-                SslProtocols = SslProtocols.None, // system default
                 AllowAutoRedirect = false
             };
-        }
-
-        /// <summary>
-        /// Returns the SslProtocols configured on a freshly created hardened HttpClientHandler.
-        /// </summary>
-        public static SslProtocols GetConfiguredSslProtocols()
-        {
-            using (var handler = CreateHardenedHttpHandler())
-            {
-                return handler.SslProtocols;
-            }
         }
 
         /// <summary>
@@ -137,6 +124,12 @@ namespace QuickLook.Plugin.StepViewer
 
         private static HttpClient CreateHardenedHttpClient()
         {
+            // GitHub only accepts TLS 1.2 or later, and the QuickLook host process may not enable it.
+            // The handler cannot set it (see above), so it is added to the process-wide setting;
+            // protocols already enabled by the host are kept.
+            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+            UpdateLog($"AutoUpdate: TLS protocols = {ServicePointManager.SecurityProtocol}");
+
             var handler = CreateHardenedHttpHandler();
             var client = new HttpClient(handler, disposeHandler: true)
             {

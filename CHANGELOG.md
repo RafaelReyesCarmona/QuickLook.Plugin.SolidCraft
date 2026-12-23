@@ -9,7 +9,7 @@ All notable changes to **QuickLook.Plugin.StepViewer** are documented in this fi
 - Update log in `%TEMP%\QuickLook_SolidCraft_update.log` and install log in `%TEMP%\QuickLook_SolidCraft_install.log`.
 
 ### Fixed
-- Auto-updater: the TLS version is no longer forced; errors are reported on screen with their cause instead of leaving the button waiting.
+- Auto-updater: the plugin no longer sets the TLS version (that setting is not supported on some systems) and enables TLS 1.2, required by GitHub; errors are reported on screen with their cause instead of leaving the button waiting.
 - Auto-updater: the installer now waits for the right WebView2 profile processes.
 - `.sc` meshes were never shown: `preview.bin` was misread (counts are numbers, not vertices; indices precede normals) and Z is the up axis.
 - The model cache could show a stale model after an edit that kept the file size.

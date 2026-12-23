@@ -240,7 +240,7 @@ If the "Unlock" box does not appear in the properties, the file may be being blo
     ├── StepMetadataParser.cs   (Header & Validation across 18 extensions)
     ├── WebViewEnvironmentManager.cs (Persistent Profile + CSP + cad-stream.local)
     ├── SnapshotExportService.cs (SaveFileDialog Topmost Guard + Win32 Clipboard)
-    └── PluginUpdateService.cs  (TLS 1.2/1.3 + SHA-256 + Atomic Staging Deployer)
+    └── PluginUpdateService.cs  (HTTPS + SHA-256 + Atomic Staging Deployer)
                                  │
      ┌───────────────────────────┼───────────────────────────┐
      │ WebView2 (Chromium Embedded, strict CSP, offline local-first)
