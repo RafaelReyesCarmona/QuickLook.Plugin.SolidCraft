@@ -47,6 +47,12 @@
 
 [SolidCraft](https://github.com/tangency-labs/solidcraft) is an open-source parametric CAD. A `.sc` file is a ZIP archive, and the plugin shows its saved display mesh in full interactive 3D, with all the CAD tools (measure, section, exploded view, model tree).
 
+| Interactive 3D view | Section cut (`S`) |
+| :---: | :---: |
+| [![SolidCraft Sample.sc part in the interactive 3D viewer](docs/images/solidcraft_sc_viewer.png)](docs/images/solidcraft_sc_viewer.png) | [![Section cut through the SolidCraft Sample.sc part](docs/images/solidcraft_sc_section.png)](docs/images/solidcraft_sc_section.png) |
+
+*The part is [`SolidCraft_data/Sample.sc`](SolidCraft_data/Sample.sc).*
+
 | Entry | Content | Used |
 |-------|---------|------|
 | `cache/preview.json` | `solidcraft-preview/1` or `/2`: body names, colours, slices | Yes |
@@ -65,6 +71,12 @@
 ## G-code Toolpath Viewer
 
 G-code files are toolpaths, not meshes, so they have their own viewer in `Assets/gcode/` (plain JavaScript and WebGL2, no extra dependencies or build step). The CAD tools and keyboard shortcuts below do not apply to it.
+
+| Full print, colored by feature | Layer slider at 23 of 109, showing the infill |
+| :---: | :---: |
+| [![G-code toolpath colored by feature, with print statistics](docs/images/gcode_toolpath_viewer.png)](docs/images/gcode_toolpath_viewer.png) | [![G-code cut at layer 23, showing the sparse infill](docs/images/gcode_layer_infill.png)](docs/images/gcode_layer_infill.png) |
+
+*The same `Sample.sc` part, sliced with PrusaSlicer.*
 
 | Feature | Details |
 |---------|---------|
